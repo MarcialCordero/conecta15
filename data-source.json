@@ -1,0 +1,1403 @@
+[
+  {
+    "id": 0,
+    "title": "El efecto dominó",
+    "concept": "Demostración por inducción",
+    "bridge": "Sucesiones, series y matrices",
+    "orientation": "Identificá el caso base, la hipótesis inductiva y el paso inductivo.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Verificación para n = 1, 2, 3",
+        "q": "Verificá para $n=1,2,3$ que $1+3+\\cdots+(2n-1)=n^2$.",
+        "h": "Sustituí un valor de n a la vez.",
+        "idea": "La suma de los primeros n números impares es el cuadrado de n.",
+        "steps": [
+          "Comprendé qué queremos verificar. La expresión $1+3+\\cdots+(2n-1)$ suma los primeros $n$ números impares; el último se obtiene sustituyendo $n$ en $2n-1$.",
+          "Caso $n=1$. Solo hay un término: $2(1)-1=1$. El lado izquierdo es $1$ y el derecho es $1^2=1$; coinciden.",
+          "Caso $n=2$. Ahora sumamos los dos primeros impares: $1+3=4$. Como $2^2=4$, la igualdad se cumple.",
+          "Caso $n=3$. Sumamos $1+3+5=9$. El cuadrado de 3 es $3^2=9$, por lo que también coincide.",
+          "Concluí: verificamos tres ejemplos particulares. Esto ilustra el patrón, pero no demuestra por sí solo que se cumpla para todos los naturales; para eso se necesita una demostración general."
+        ],
+        "ans": "Se verifica en los tres casos.",
+        "error": "Comprobar tres valores no demuestra la identidad para todos los naturales.",
+        "similar": "Verificá la misma identidad para $n=4$.",
+        "simans": "$1+3+5+7=16=4^2$.",
+        "voice": "Para n igual a uno, la suma es uno. Para dos, uno más tres es cuatro. Para tres, uno más tres más cinco es nueve. Los tres son cuadrados perfectos."
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "title": "Euler viaja al infinito",
+    "concept": "Límites de funciones",
+    "bridge": "Sucesiones y convergencia",
+    "orientation": "Dividí entre la mayor potencia de la variable y reconocé qué términos tienden a cero.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "a) Primer límite",
+        "q": "$\\displaystyle\\lim_{x\\to\\infty}\\frac{3x+1}{x+2}$",
+        "h": "Dividí numerador y denominador entre x.",
+        "idea": "En un cociente polinómico, los términos de menor grado desaparecen al dividir entre la mayor potencia de la variable y tomar el límite.",
+        "steps": [
+          "Identificá la forma del límite. Tanto $3x+1$ como $x+2$ crecen sin cota cuando $x\\to\\infty$; la forma $\\frac{\\infty}{\\infty}$ es indeterminada.",
+          "Como el mayor exponente en numerador y denominador es 1, dividí cada término entre $x$. El cociente no cambia porque dividimos arriba y abajo por el mismo número distinto de cero.",
+          "$\\frac{3x+1}{x+2}=\\frac{3+\\frac1x}{1+\\frac2x}$",
+          "Ahora usá que $\\lim_{x\\to\\infty}\\frac1x=0$. También $\\frac2x\\to0$. El denominador transformado tiende a 1, por lo que sí podemos aplicar la ley del cociente.",
+          "$\\lim_{x\\to\\infty}\\frac{3x+1}{x+2}=\\frac{3+0}{1+0}=3$."
+        ],
+        "ans": "$\\frac{3+0}{1+0}=3$",
+        "error": "No sustituyás infinito como si fuera un número.",
+        "similar": "$\\lim_{x\\to\\infty}\\frac{5x+2}{x+3}$",
+        "simans": "$5$",
+        "voice": "Dividimos arriba y abajo entre x. Uno sobre x y dos sobre x tienden a cero; queda tres dividido entre uno, o sea tres."
+      },
+      {
+        "section": "Calentando motores",
+        "name": "b) Segundo límite",
+        "q": "$\\displaystyle\\lim_{x\\to\\infty}\\frac{2x^2+1}{x^2+3}$",
+        "h": "Dividí numerador y denominador entre x al cuadrado.",
+        "idea": "En un cociente polinómico, los términos de menor grado desaparecen al dividir entre la mayor potencia de la variable y tomar el límite.",
+        "steps": [
+          "Determiná los grados. El numerador y el denominador son de grado 2. La sustitución informal de infinito produce una indeterminación $\\frac{\\infty}{\\infty}$, no un resultado.",
+          "Dividí ambos polinomios entre $x^2$, que es la mayor potencia presente. Dividimos cada uno de sus términos: $\\frac{2x^2+1}{x^2+3}=\\frac{2+\\frac1{x^2}}{1+\\frac3{x^2}}$.",
+          "Al crecer $x$, tanto $\\frac1{x^2}$ como $\\frac3{x^2}$ se aproximan a cero.",
+          "Aplicá la ley del cociente porque el denominador nuevo tiende a 1, distinto de cero: $\\frac{2+0}{1+0}=2$.",
+          "Interpretación: si los grados coinciden, el límite es el cociente de los coeficientes principales. Aquí es $\\frac21=2$."
+        ],
+        "ans": "$\\frac{2+0}{1+0}=2$",
+        "error": "No sustituyás infinito como si fuera un número.",
+        "similar": "$\\lim_{x\\to\\infty}\\frac{7x^2+1}{2x^2+3}$",
+        "simans": "$\\frac72$",
+        "voice": "Dividimos numerador y denominador entre x al cuadrado. Los cocientes con x al cuadrado tienden a cero y queda dos."
+      },
+      {
+        "section": "Calentando motores",
+        "name": "c) Tercer límite",
+        "q": "$\\displaystyle\\lim_{x\\to\\infty}\\frac5x$",
+        "h": "Pensá qué pasa con un número fijo dividido por un número cada vez mayor.",
+        "idea": "Un numerador constante dividido por una variable positiva que crece sin límite tiende a cero.",
+        "steps": [
+          "El numerador permanece fijo en 5, mientras que el denominador crece sin límite. Por eso esperamos que el cociente se haga cada vez más pequeño.",
+          "Observá algunos valores: $x=10\\Rightarrow\\frac5{10}=0.5$; $x=100\\Rightarrow\\frac5{100}=0.05$; $x=1000\\Rightarrow\\frac5{1000}=0.005$.",
+          "La tabla sugiere el resultado, pero lo justificamos con la propiedad $\\lim_{x\\to\\infty}\\frac1x=0$.",
+          "Sacá la constante: $\\lim_{x\\to\\infty}\\frac5x=5\\lim_{x\\to\\infty}\\frac1x=5(0)=0$."
+        ],
+        "ans": "$\\lim_{x\\to\\infty}\\frac5x=0$.",
+        "error": "No es igual a cero para un x finito; solamente se aproxima a cero.",
+        "similar": "$\\lim_{x\\to\\infty}\\frac{11}{x}$",
+        "simans": "$0$",
+        "voice": "Cinco es constante. Al crecer el denominador, la fracción se hace cada vez más pequeña y el límite es cero."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "a) Completar tabla",
+        "q": "Para $a_n=\\frac{3n+1}{n+2}$, completá la tabla para $n=1,5,10,100,1000$.",
+        "h": "Sustituí cada valor de n en la fórmula.",
+        "idea": "Una sucesión asigna un número a cada natural.",
+        "steps": [
+          "Para completar una tabla de una sucesión, sustituí cada valor de $n$ en toda la fórmula $a_n=\\frac{3n+1}{n+2}$. Calculá primero el numerador y el denominador.",
+          "Para $n=1$: $a_1=\\frac{3(1)+1}{1+2}=\\frac43\\approx1.3333$.",
+          "Para $n=5$: $a_5=\\frac{3(5)+1}{5+2}=\\frac{16}7\\approx2.2857$.",
+          "Para $n=10$: $a_{10}=\\frac{3(10)+1}{10+2}=\\frac{31}{12}\\approx2.5833$.",
+          "Para $n=100$: $a_{100}=\\frac{3(100)+1}{100+2}=\\frac{301}{102}\\approx2.9510$.",
+          "Para $n=1000$: $a_{1000}=\\frac{3(1000)+1}{1000+2}=\\frac{3001}{1002}\\approx2.9950$.",
+          "Observá que todos estos términos son menores que 3 y parecen acercarse a él. En la siguiente actividad justificamos ese comportamiento con un límite."
+        ],
+        "ans": "$\\frac43,\\;\\frac{16}7,\\;\\frac{31}{12},\\;\\frac{301}{102},\\;\\frac{3001}{1002}$",
+        "error": "No olvidés sustituir n también en el denominador.",
+        "similar": "Calculá $b_1$ y $b_{10}$ si $b_n=\\frac{2n+1}{n+1}$.",
+        "simans": "$b_1=\\frac32,\\quad b_{10}=\\frac{21}{11}$",
+        "voice": "Sustituimos los cinco valores de n en numerador y denominador. Los resultados son cuatro tercios, dieciséis séptimos, treinta y un doceavos, trescientos uno sobre ciento dos y tres mil uno sobre mil dos."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "b) Encontrar el límite de la sucesión",
+        "q": "¿A qué número se aproximan los términos de $a_n=\\frac{3n+1}{n+2}$?",
+        "h": "Reescribí el término como 3 menos una fracción.",
+        "idea": "Una sucesión converge a L si sus términos se aproximan arbitrariamente a L.",
+        "steps": [
+          "Queremos saber qué ocurre cuando el índice $n$ crece indefinidamente, no encontrar el valor de un único término.",
+          "Reescribí el numerador como $3n+1=3(n+2)-5$. Entonces $a_n=\\frac{3(n+2)-5}{n+2}=3-\\frac5{n+2}$.",
+          "La nueva expresión separa una constante de una cantidad que se hace pequeña: $\\lim_{n\\to\\infty}\\frac5{n+2}=0$.",
+          "Aplicá la ley de la diferencia: $\\lim_{n\\to\\infty}a_n=3-0=3$.",
+          "Además, $\\frac5{n+2}>0$ para $n$ natural, así que los términos se acercan a 3 desde abajo."
+        ],
+        "ans": "$\\lim_{n\\to\\infty}a_n=3$.",
+        "error": "Una tabla sugiere el límite; la expresión permite justificarlo.",
+        "similar": "$b_n=2-\\frac4{n+1}$, encontrá su límite.",
+        "simans": "$2$",
+        "voice": "La sucesión se puede reescribir como tres menos cinco dividido entre n más dos. La fracción va a cero y por tanto la sucesión converge a tres."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "c) Relación entre ambos límites",
+        "q": "Compará $\\lim_{x\\to\\infty}\\frac{3x+1}{x+2}$ con $\\lim_{n\\to\\infty} a_n$.",
+        "h": "La sucesión toma los valores de la misma función en los naturales.",
+        "idea": "Si una función tiene límite L al infinito, su restricción a los números naturales también converge a L.",
+        "steps": [
+          "Definí la función real $f(x)=\\frac{3x+1}{x+2}$. La sucesión se obtiene evaluándola en números naturales: $a_n=f(n)$.",
+          "Para la función, dividí numerador y denominador entre $x$: $\\lim_{x\\to\\infty}f(x)=\\lim_{x\\to\\infty}\\frac{3+\\frac1x}{1+\\frac2x}=3$.",
+          "Una sucesión que resulta de restringir una función con límite al infinito a los números naturales tiene ese mismo límite. Esto se debe a que $n$ también crece sin cota.",
+          "Así, $\\lim_{n\\to\\infty}a_n=3$. Ambos procesos se acercan al mismo valor, aunque uno utiliza valores reales y el otro únicamente índices naturales."
+        ],
+        "ans": "Ambos límites son 3.",
+        "error": "La implicación inversa no es cierta en general: una sucesión puede converger aunque la función no lo haga.",
+        "similar": "Compará $f(x)=\\frac{1}{x}$ y $b_n=\\frac{1}{n}$ al infinito.",
+        "simans": "Ambas tienden a cero.",
+        "voice": "La sucesión es la evaluación de la función en los naturales. Si la función tiende a tres, también lo hace esa sucesión."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Relacionar sucesiones con límites",
+        "q": "Relacioná $a_n=\\frac{4n+1}{n+2}$, $b_n=\\frac1n$ y $c_n=\\frac{2n-3}{n+1}$ con los límites $0,2,4$.",
+        "h": "Compará los coeficientes principales de cada cociente.",
+        "idea": "En cocientes de polinomios del mismo grado, el límite es el cociente de los coeficientes líderes.",
+        "steps": [
+          "Calculá cada límite antes de unirlo con una opción. En los cocientes de polinomios, dividí arriba y abajo entre la mayor potencia de $n$.",
+          "Para $a_n$, dividimos entre $n$: $\\frac{4n+1}{n+2}=\\frac{4+\\frac1n}{1+\\frac2n}$. Al crecer $n$, las fracciones con $n$ en el denominador se hacen cero: $\\lim a_n=\\frac{4+0}{1+0}=4$.",
+          "Para $b_n$, el numerador es fijo y el denominador crece: $\\lim_{n\\to\\infty}\\frac1n=0$.",
+          "Para $c_n$, dividimos entre $n$: $\\frac{2n-3}{n+1}=\\frac{2-\\frac3n}{1+\\frac1n}$. Su límite es $\\frac{2-0}{1+0}=2$.",
+          "Por tanto, asociá $a_n$ con 4, $b_n$ con 0 y $c_n$ con 2."
+        ],
+        "ans": "$a_n\\to4,\\quad b_n\\to0,\\quad c_n\\to2$.",
+        "error": "No confundás el término independiente con el coeficiente de n.",
+        "similar": "Relacioná $u_n=\\frac{6n+1}{n+2}$ y $v_n=\\frac2n$ con 0 y 6.",
+        "simans": "$u_n\\to6,\\quad v_n\\to0$.",
+        "voice": "La primera converge a cuatro, la segunda a cero y la tercera a dos. Dividí por n para comprobar ambas fracciones."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "El infinito bajo la lupa",
+    "concept": "Regla de L’Hôpital y formas indeterminadas",
+    "bridge": "Convergencia de sucesiones y series",
+    "orientation": "Primero comprobá la forma indeterminada y las hipótesis de la regla. No la usés automáticamente.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Tres límites (a–c)",
+        "q": "Aplicá la regla de L’Hôpital: a) $\\lim_{x\\to0}\\frac{\\sin x}{x}$; b) $\\lim_{x\\to0}\\frac{e^x-1}{x}$; c) $\\lim_{x\\to\\infty}\\frac{\\ln x}{x}$.",
+        "h": "Comprobá primero cada forma indeterminada; derivá numerador y denominador por separado.",
+        "idea": "Primero comprobá la forma indeterminada y las hipótesis de la regla. No la usés automáticamente.",
+        "steps": [
+          "La regla de L’Hôpital se usa cuando el cociente de dos funciones diferenciables presenta la forma $\\frac00$ o $\\frac{\\infty}{\\infty}$, y el límite de las derivadas existe (bajo las hipótesis correspondientes). Derivá numerador y denominador por separado, no con la regla del cociente.",
+          "Inciso a). Al sustituir $x=0$, tenemos $\\frac{\\sin0}{0}=\\frac00$. Derivamos $\\sin x$ y $x$: $\\lim_{x\\to0}\\frac{\\sin x}{x}=\\lim_{x\\to0}\\frac{\\cos x}{1}=1$.",
+          "Inciso b). El numerador tiende a $e^0-1=0$ y el denominador a cero. Derivamos: $(e^x-1)'=e^x$ y $(x)'=1$. Así, $\\lim_{x\\to0}\\frac{e^x-1}{x}=\\lim_{x\\to0}e^x=1$.",
+          "Inciso c). Tanto $\\ln x$ como $x$ tienden a infinito. Entonces $\\lim_{x\\to\\infty}\\frac{\\ln x}{x}=\\lim_{x\\to\\infty}\\frac{\\frac1x}{1}=0$.",
+          "Verificá que en cada caso se comprobó la indeterminación antes de derivar. Los tres límites son finitos."
+        ],
+        "ans": "a) $1$; b) $1$; c) $0$.",
+        "error": "No usés la regla del cociente para derivar la fracción. Comprobá las hipótesis de L’Hôpital.",
+        "similar": "$\\lim_{x\\to0}\\frac{\\sin(4x)}{x}$",
+        "simans": "$4$",
+        "voice": "Los dos primeros límites producen cero sobre cero; derivamos arriba y abajo. El tercero produce infinito sobre infinito y se reduce a uno sobre x. Los resultados son uno, uno y cero."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Tabla y límite de la sucesión exponencial",
+        "q": "Para $a_n=(1+\\frac{1}{n})^n$, completá la tabla con $n=1,5,10,50,100,500$, conjeturá el límite y relacioná con $\\lim_{x\\to\\infty}(1+\\frac{1}{x})^x$.",
+        "h": "Tomá logaritmo natural para transformar la potencia en un cociente.",
+        "idea": "Primero comprobá la forma indeterminada y las hipótesis de la regla. No la usés automáticamente.",
+        "steps": [
+          "Sustituí cada índice en la potencia completa. Por ejemplo, $a_1=(1+1)^1=2$ y $a_5=(1+\\frac15)^5\\approx2.4883$.",
+          "Para $n=1,5,10,50,100,500$, respectivamente, obtenemos $2.0000,2.4883,2.5937,2.6916,2.7048,2.7156$. Los datos sugieren un límite cercano a 2.7183.",
+          "Estudiemos la función continua para justificarlo. La expresión tiene forma $1^\\infty$; no podemos sustituir directamente. Para $x>0$ definí $f(x)=(1+\\frac1x)^x$ y tomá logaritmo: $\\ln f(x)=x\\ln(1+\\frac1x)=\\frac{\\ln(1+\\frac1x)}{\\frac1x}$.",
+          "El cociente tiene forma $\\frac00$. Derivá arriba con regla de la cadena y abajo con la regla de potencias: $\\lim_{x\\to\\infty}\\frac{\\frac{-\\frac1{x^2}}{1+\\frac1x}}{-\\frac1{x^2}}=\\lim_{x\\to\\infty}\\frac1{1+\\frac1x}=1$.",
+          "Aplicá la continuidad de la exponencial: $\\lim_{x\\to\\infty}f(x)=e^1=e$. Como la sucesión es la restricción de esa función a los naturales, $\\lim_{n\\to\\infty}a_n=e$."
+        ],
+        "ans": "$a_n\\to e\\approx2.7183$.",
+        "error": "La forma uno elevado a infinito no vale necesariamente uno.",
+        "similar": "$\\lim_{x\\to\\infty}(1+\\frac{3}{x})^x$",
+        "simans": "$e^3$",
+        "voice": "La tabla se aproxima al número e. Al tomar logaritmo tenemos un cociente cero sobre cero, y L’Hôpital da uno. Al aplicar la exponencial resulta e.",
+        "page": 6
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Camino de límites de L’Hôpital",
+        "q": "Resuelva los tres límites del camino: $\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}$; $\\lim_{x\\to\\infty}\\frac{x}{e^x}$; $\\lim_{x\\to0}\\frac{e^x-1-x}{x^2}$.",
+        "h": "Derivá ambos miembros y, si persiste la indeterminación, repetí la regla.",
+        "idea": "Primero comprobá la forma indeterminada y las hipótesis de la regla. No la usés automáticamente.",
+        "steps": [
+          "Primer límite. Al sustituir cero obtenés $\\frac{1-\\cos0}{0^2}=\\frac00$. Aplicá L’Hôpital: $\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}=\\lim_{x\\to0}\\frac{\\sin x}{2x}$. Sigue siendo $\\frac00$, así que aplicamos nuevamente: $\\lim_{x\\to0}\\frac{\\cos x}{2}=\\frac12$.",
+          "Segundo límite. El cociente $\\frac{x}{e^x}$ tiene forma $\\frac{\\infty}{\\infty}$. Derivá numerador y denominador: $\\lim_{x\\to\\infty}\\frac{x}{e^x}=\\lim_{x\\to\\infty}\\frac1{e^x}=0$, pues la exponencial crece sin cota.",
+          "Tercer límite. La sustitución da $\\frac{1-1-0}{0}=\\frac00$. Aplicá L’Hôpital una vez: $\\lim_{x\\to0}\\frac{e^x-1}{2x}$. Todavía tenemos $\\frac00$. Aplicá de nuevo: $\\lim_{x\\to0}\\frac{e^x}{2}=\\frac12$.",
+          "Los resultados son $\\frac12,0,\\frac12$. En la lámina, el primer escalón está conectado visualmente a 0 por error; guiate por el cálculo, no por esa conexión."
+        ],
+        "ans": "$\\frac12,0,\\frac12$.",
+        "error": "No sigás una flecha si contradice la derivación.",
+        "similar": "$\\lim_{x\\to0}\\frac{e^{2x}-1-2x}{x^2}$",
+        "simans": "$2$",
+        "voice": "En el primer límite derivamos dos veces y obtenemos un medio. En el segundo, uno sobre e a la x tiende a cero. En el tercero se deriva dos veces y queda un medio.",
+        "page": 6
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Tabla de la sucesión logarítmica",
+        "q": "Para $a_n=\\frac{\\ln n}{n}$, completá $n=10,10^2,10^3,10^4$ a cuatro decimales y hallá el límite.",
+        "h": "Evaluá con logaritmo natural y después usá el límite continuo asociado.",
+        "idea": "Primero comprobá la forma indeterminada y las hipótesis de la regla. No la usés automáticamente.",
+        "steps": [
+          "Para cada índice, calculá el logaritmo natural del número y dividí entre el mismo número; redondeá al final a cuatro decimales.",
+          "$a_{10}=\\frac{\\ln10}{10}\\approx0.2303$; $a_{100}=\\frac{\\ln100}{100}\\approx0.0461$.",
+          "$a_{1000}=\\frac{\\ln1000}{1000}\\approx0.0069$; $a_{10000}=\\frac{\\ln10000}{10000}\\approx0.0009$.",
+          "Los datos sugieren que el límite es cero. Para justificarlo, estudiamos $f(x)=\\frac{\\ln x}{x}$ para $x>0$; el cociente tiene forma $\\frac{\\infty}{\\infty}$.",
+          "Aplicá L’Hôpital: $\\lim_{x\\to\\infty}\\frac{\\ln x}{x}=\\lim_{x\\to\\infty}\\frac1x=0$.",
+          "Como $a_n=f(n)$, la sucesión también tiende a cero."
+        ],
+        "ans": "$a_n\\to0$.",
+        "error": "Usá logaritmo natural, no decimal.",
+        "similar": "$\\lim_{n\\to\\infty}\\frac{\\ln(2n)}{n}$",
+        "simans": "$0$",
+        "voice": "Los términos son aproximadamente cero coma dos tres cero tres, cero coma cero cuatro seis uno, cero coma cero cero seis nueve y cero coma cero cero cero nueve. Tienden a cero.",
+        "page": 7
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Camino de casillas verdaderas",
+        "q": "Clasificá las casillas: $\\lim_{x\\to0}\\frac{\\sin x}{x}=1$, $\\lim_{x\\to0}\\frac{1-\\cos x}{x}=1$, $\\lim_{x\\to\\infty}\\frac{\\ln x}{x}=0$, $\\lim_{x\\to0}\\frac{e^x-1}{x}=1$, $\\lim_{x\\to0}\\frac{\\tan x}{x}=0$, $\\lim_{x\\to\\infty}\\frac{x}{e^x}=0$, $\\lim_{x\\to0}\\frac{\\cos x-1}{x^2}=-\\frac{1}{2}$, $\\lim_{x\\to\\infty}\\frac{\\ln x}{\\sqrt x}=0$, $\\lim_{x\\to0}\\frac{\\ln(1+x)}{x}=1$, $\\lim_{x\\to\\infty}\\frac{e^x}{x}=0$.",
+        "h": "Comprobá cada igualdad con L’Hôpital cuando corresponda.",
+        "idea": "Primero comprobá la forma indeterminada y las hipótesis de la regla. No la usés automáticamente.",
+        "steps": [
+          "Casilla 1. $\\lim_{x\\to0}\\frac{\\sin x}{x}=1$ es verdadera: por L’Hôpital obtenemos $\\cos0=1$.",
+          "Casilla 2. $\\lim_{x\\to0}\\frac{1-\\cos x}{x}=0$, pues al derivar resulta $\\sin x\\to0$. Por eso la afirmación que dice 1 es falsa.",
+          "Casillas 3 y 4. Por L’Hôpital, $\\frac{\\ln x}{x}\\to0$ al infinito y $\\frac{e^x-1}{x}\\to e^0=1$ cuando $x\\to0$. Ambas son verdaderas.",
+          "Casilla 5. $\\lim_{x\\to0}\\frac{\\tan x}{x}=\\lim_{x\\to0}\\sec^2x=1$. No es cero; es falsa.",
+          "Casilla 6. $\\lim_{x\\to\\infty}\\frac{x}{e^x}=\\lim_{x\\to\\infty}\\frac1{e^x}=0$. Verdadera.",
+          "Casilla 7. Aplicá L’Hôpital dos veces a $\\frac{\\cos x-1}{x^2}$: resulta $\\lim_{x\\to0}\\frac{-\\cos x}{2}=-\\frac12$. Verdadera.",
+          "Casilla 8. Para $\\frac{\\ln x}{\\sqrt x}$, al derivar arriba y abajo resulta $\\frac{\\frac1x}{\\frac1{2\\sqrt x}}=\\frac2{\\sqrt x}\\to0$. Verdadera.",
+          "Casilla 9. $\\lim_{x\\to0}\\frac{\\ln(1+x)}x=\\lim_{x\\to0}\\frac1{1+x}=1$. Verdadera.",
+          "Casilla 10. El cociente $\\frac{e^x}{x}$ es el recíproco de $\\frac{x}{e^x}$, que tiende a cero por valores positivos. Su límite es $+\\infty$, no cero. Falsa. El dibujo no muestra una conexión final inequívoca con el tesoro."
+        ],
+        "ans": "Verdaderas: 1, 3, 4, 6, 7, 8, 9 en orden de lectura.",
+        "error": "No confundás la tangente con su límite ni el crecimiento exponencial con el lineal.",
+        "similar": "$\\lim_{x\\to\\infty}\\frac{\\ln x}{x^2}$",
+        "simans": "$0$",
+        "voice": "La primera y la tercera casilla son correctas, así como la de e elevado a x menos uno sobre x, las tres de la tercera fila, y el logaritmo de uno más x sobre x. Las otras igualdades son falsas.",
+        "page": 7
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Relacionar sucesiones con su límite",
+        "q": "Relacioná $a_n=\\frac n{e^n}$, $b_n=(1+\\frac{2}{n})^n$, $c_n=\\frac{\\ln n}{n}$, $d_n=(1+\\frac{1}{n})^{2n}$ con los límites impresos $0,e^2,0,e^2$.",
+        "h": "Para los cocientes estudiá la función continua asociada; para las potencias usá el límite notable de e.",
+        "idea": "La exponencial crece más rápido que la función lineal. Además, $(1+\\frac{k}{n})^n$ tiende a $e^k$.",
+        "steps": [
+          "Para $a_n$, la exponencial del denominador crece más rápido que $n$. Justificalo por L’Hôpital: $\\lim_{x\\to\\infty}\\frac{x}{e^x}=\\lim_{x\\to\\infty}\\frac1{e^x}=0$. La sucesión tiene el mismo límite.",
+          "Para $b_n$, la forma es $1^\\infty$. Tomá logaritmo: $\\ln b_n=n\\ln(1+\\frac2n)$. Usá el límite notable $\\lim_{u\\to0}\\frac{\\ln(1+u)}u=1$ con $u=\\frac2n$: $n\\ln(1+\\frac2n)=2\\frac{\\ln(1+\\frac2n)}{\\frac2n}\\to2$.",
+          "Por continuidad de la exponencial, $b_n\\to e^2$.",
+          "Para $c_n$, aplicá L’Hôpital a la función real $\\frac{\\ln x}{x}$. El cociente de derivadas es $\\frac1x\\to0$. Entonces $c_n\\to0$.",
+          "Para $d_n$, usá la propiedad de potencias: $d_n=[(1+\\frac1n)^n]^2$. Como la expresión base tiende a $e$, su cuadrado tiende a $e^2$.",
+          "Asociá las cuatro sucesiones con sus límites en el orden indicado; hay dos valores repetidos."
+        ],
+        "ans": "$a_n\\to0,\\ b_n\\to e^2,\\ c_n\\to0,\\ d_n\\to e^2$.",
+        "error": "No confundás el exponente 2n con una multiplicación por 2.",
+        "similar": "Relacioná $v_n=(1+\\frac{4}{n})^n$ y $w_n=\\frac{\\ln n}{n^2}$ con sus límites.",
+        "simans": "$v_n\\to e^4,\\ w_n\\to0$.",
+        "voice": "La primera y tercera sucesiones tienden a cero. La segunda y cuarta tienden a e al cuadrado. Los valores repetidos de la columna son equivalentes.",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Una tangente, un vector",
+    "concept": "Rectas tangentes y derivadas",
+    "bridge": "Vectores, rectas y direcciones",
+    "orientation": "Calculá la derivada en el punto para obtener la pendiente; un vector director es (1, m).",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Derivada y pendiente (a–c)",
+        "q": "Calculá la derivada y pendiente: a) $f(x)=x^2-4x,a=1$; b) $f(x)=\\sqrt x,a=4$; c) $f(x)=\\ln x,a=e$.",
+        "h": "Derivá primero y sustituí el punto después.",
+        "idea": "Calculá la derivada en el punto para obtener la pendiente; un vector director es (1, m).",
+        "steps": [
+          "La pendiente de la recta tangente a la gráfica de una función en $x=a$ es el valor de su derivada en ese punto: $m=f'(a)$. Primero derivá y después sustituí.",
+          "Inciso a). Para $f(x)=x^2-4x$, usamos la regla de potencias y la linealidad: $f'(x)=2x-4$. Evaluamos en 1: $m_a=f'(1)=2(1)-4=-2$.",
+          "Inciso b). Escribí $\\sqrt x=x^{\\frac12}$. Derivá: $f'(x)=\\frac12x^{-\\frac12}=\\frac1{2\\sqrt x}$. En 4, $m_b=\\frac1{2\\sqrt4}=\\frac14$.",
+          "Inciso c). La derivada del logaritmo natural es $f'(x)=\\frac1x$ para $x>0$. En $a=e$, tenemos $m_c=\\frac1e$.",
+          "El signo de cada pendiente indica si la tangente sube o baja al avanzar hacia la derecha."
+        ],
+        "ans": "$m_a=-2,\\;m_b=\\frac{1}{4},\\;m_c=\\frac{1}{e}$.",
+        "error": "No sustituyás en la función original para calcular la pendiente.",
+        "similar": "$f(x)=x^3$ en $a=2$",
+        "simans": "$f'(x)=3x^2,\\;m=12$",
+        "voice": "Derivamos el polinomio, la raíz y el logaritmo, y evaluamos en los puntos indicados. Sus pendientes son menos dos, un cuarto y uno sobre e."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Recta tangente y forma vectorial",
+        "q": "Para $f(x)=x^2$ en $a=2$, calculá $f'(2)$, la ecuación de la tangente y $r(t)=P+t\\vec v$.",
+        "h": "Necesitás pendiente y punto de tangencia.",
+        "idea": "Calculá la derivada en el punto para obtener la pendiente; un vector director es (1, m).",
+        "steps": [
+          "La pendiente de la tangente se calcula derivando $f(x)=x^2$: $f'(x)=2x$. Evaluá en el punto solicitado: $f'(2)=2(2)=4$.",
+          "Una recta necesita un punto y una dirección. Calculá la ordenada de contacto: $f(2)=2^2=4$. Luego $P=(2,4)$.",
+          "Usá la ecuación punto-pendiente $y-y_0=m(x-x_0)$. Sustituimos: $y-4=4(x-2)$.",
+          "Desarrollá y despejá: $y-4=4x-8$, por lo que $y=4x-4$.",
+          "Una pendiente de 4 significa que por cada unidad horizontal avanzamos cuatro verticales. Elegimos el vector director $\\vec v=(1,4)$.",
+          "Finalmente, la forma vectorial es $r(t)=P+t\\vec v=(2,4)+t(1,4)$. Verificá: con $t=0$ se recupera el punto de tangencia."
+        ],
+        "ans": "$m=4,\\quad y=4x-4,\\quad r(t)=(2,4)+t(1,4)$.",
+        "error": "El vector director no es el punto de tangencia.",
+        "similar": "$f(x)=x^3,a=1$: tangente y vector.",
+        "simans": "$y=3x-2$, $r(t)=(1,1)+t(1,3)$",
+        "voice": "La pendiente en dos es cuatro. El punto es dos, cuatro. La tangente es y igual a cuatro x menos cuatro y su vector director es uno, cuatro."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Emparejar función, pendiente y tangente",
+        "q": "Relacioná $f(x)=x^2,a=1$; $f(x)=e^x,a=0$; $f(x)=\\ln x,a=1$ con sus pendientes y rectas.",
+        "h": "Aplicá la fórmula punto-pendiente a cada función.",
+        "idea": "Calculá la derivada en el punto para obtener la pendiente; un vector director es (1, m).",
+        "steps": [
+          "En cada caso encontrá primero la pendiente $m=f'(a)$ y el punto $P=(a,f(a))$. Después sustituí ambos en $y-y_0=m(x-x_0)$.",
+          "Para $f(x)=x^2$ en $a=1$: $f'(x)=2x$, $m=2$ y $P=(1,1)$. Entonces $y-1=2(x-1)$, de donde $y=2x-1$.",
+          "Para $f(x)=e^x$ en $a=0$: $f'(x)=e^x$, $m=1$ y $P=(0,1)$. La recta es $y-1=x-0$, es decir $y=x+1$.",
+          "Para $f(x)=\\ln x$ en $a=1$: $f'(x)=\\frac1x$, $m=1$ y $P=(1,0)$ porque $\\ln1=0$. La recta es $y-0=1(x-1)$, o sea $y=x-1$.",
+          "Comprobá cada recta sustituyendo el punto de contacto. En particular, $y=x$ no pasa por $(1,0)$, por lo que la opción impresa para el tercer caso no es correcta."
+        ],
+        "ans": "$2, y=2x-1$; $1,y=x+1$; $1,y=x-1$.",
+        "error": "Verificá siempre que la recta pase por el punto de tangencia.",
+        "similar": "$f(x)=x^2+2$ en $a=0$",
+        "simans": "$m=0,\\;y=2$",
+        "voice": "Las dos primeras rectas son dos x menos uno y x más uno. La tercera es x menos uno; el folleto no presenta esa opción."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "El encuentro perpendicular",
+    "concept": "Rectas normales",
+    "bridge": "Producto escalar y ortogonalidad",
+    "orientation": "La dirección normal es perpendicular a la dirección tangente; su producto escalar debe ser cero.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Productos escalares (a–c)",
+        "q": "Calculá $\\vec u\\cdot\\vec v$: a) $(2,-1),(3,4)$; b) $(1,5),(-2,1)$; c) $(4,0),(0,-3)$.",
+        "h": "Multiplicá componentes correspondientes y sumá.",
+        "idea": "La dirección normal es perpendicular a la dirección tangente; su producto escalar debe ser cero.",
+        "steps": [
+          "El producto escalar de dos vectores del plano se obtiene multiplicando las componentes correspondientes y sumando: $(u_1,u_2)\\cdot(v_1,v_2)=u_1v_1+u_2v_2$.",
+          "Inciso a). Multiplicá las primeras componentes y después las segundas: $(2,-1)\\cdot(3,4)=2(3)+(-1)(4)=6-4=2$.",
+          "Inciso b). $(1,5)\\cdot(-2,1)=1(-2)+5(1)=-2+5=3$.",
+          "Inciso c). $(4,0)\\cdot(0,-3)=4(0)+0(-3)=0+0=0$.",
+          "El resultado es un escalar, no un vector. El valor cero del tercer caso indica ortogonalidad de estos vectores no nulos."
+        ],
+        "ans": "$2,3,0$.",
+        "error": "El producto escalar es un número, no un vector.",
+        "similar": "$(2,3)\\cdot(4,-1)$",
+        "simans": "$5$",
+        "voice": "Multiplicamos las componentes correspondientes y sumamos. Los resultados son dos, tres y cero."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Normas, producto y ángulo",
+        "q": "Para $\\vec u=(1,2)$ y $\\vec v=(2,-1)$, calculá normas, producto escalar y ángulo.",
+        "h": "Usá la norma euclidiana y la fórmula del coseno.",
+        "idea": "La dirección normal es perpendicular a la dirección tangente; su producto escalar debe ser cero.",
+        "steps": [
+          "La norma de un vector $(a,b)$ es su longitud: $\\sqrt{a^2+b^2}$. Para $u=(1,2)$: $\\|u\\|=\\sqrt{1^2+2^2}=\\sqrt5$.",
+          "Para $v=(2,-1)$: $\\|v\\|=\\sqrt{2^2+(-1)^2}=\\sqrt5$. El cuadrado elimina el signo negativo.",
+          "Calculá el producto escalar: $u\\cdot v=1(2)+2(-1)=2-2=0$.",
+          "Relacioná ángulo y producto escalar con $u\\cdot v=\\|u\\|\\|v\\|\\cos\\theta$. Como las normas son distintas de cero, despejamos: $\\cos\\theta=\\frac0{\\sqrt5\\sqrt5}=0$.",
+          "En el intervalo de ángulos entre vectores, $0\\le\\theta\\le\\pi$, el coseno se anula en $\\theta=\\frac\\pi2=90^\\circ$. Por tanto, los vectores son perpendiculares."
+        ],
+        "ans": "$\\sqrt5,\\sqrt5,0,90^\\circ$.",
+        "error": "El coseno es cero, no el ángulo.",
+        "similar": "Ángulo entre $(1,0)$ y $(1,1)$.",
+        "simans": "$45^\\circ$",
+        "voice": "Ambas normas son raíz de cinco; el producto escalar es cero. Por eso el coseno es cero y el ángulo es noventa grados."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Comprobar ortogonalidad",
+        "q": "Determiná si son ortogonales: a) $(3,-2),(2,3)$; b) $(1,1),(-1,1)$; c) $(4,1),(-1,4)$.",
+        "h": "Comprobá si cada producto vale cero.",
+        "idea": "La dirección normal es perpendicular a la dirección tangente; su producto escalar debe ser cero.",
+        "steps": [
+          "Dos vectores no nulos son ortogonales si y solo si su producto escalar es cero. Aplicá $u_1v_1+u_2v_2$ a cada pareja.",
+          "Inciso a). $(3,-2)\\cdot(2,3)=3(2)+(-2)(3)=6-6=0$. Son ortogonales.",
+          "Inciso b). $(1,1)\\cdot(-1,1)=1(-1)+1(1)=-1+1=0$. Son ortogonales.",
+          "Inciso c). $(4,1)\\cdot(-1,4)=4(-1)+1(4)=-4+4=0$. Son ortogonales.",
+          "En los tres casos los productos se cancelan exactamente. No hace falta calcular el ángulo para demostrar perpendicularidad."
+        ],
+        "ans": "Sí en los tres casos.",
+        "error": "No alcanza observar signos distintos; calculá el producto.",
+        "similar": "¿Son ortogonales $(2,1)$ y $(1,-2)$?",
+        "simans": "$2-2=0$: sí.",
+        "voice": "Los tres productos escalares son cero. Por eso los tres pares de vectores son ortogonales."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Aproximando lo desconocido",
+    "concept": "Derivadas de orden superior",
+    "bridge": "Polinomios de Taylor",
+    "orientation": "Evaluá las derivadas en el centro y dividí cada coeficiente por el factorial correspondiente.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Derivadas sucesivas",
+        "q": "Calculá $f'(x),f''(x),f^{(3)}(x)$ para $f(x)=e^x$.",
+        "h": "La derivada de la exponencial natural es ella misma.",
+        "idea": "Evaluá las derivadas en el centro y dividí cada coeficiente por el factorial correspondiente.",
+        "steps": [
+          "La función exponencial natural tiene una propiedad especial: su derivada es ella misma, $(e^x)'=e^x$.",
+          "Primera derivada: $f'(x)=e^x$.",
+          "Segunda derivada: derivamos la primera, $f''(x)=(e^x)'=e^x$.",
+          "Tercera derivada: volvemos a derivar, $f^{(3)}(x)=(e^x)'=e^x$.",
+          "Cada nueva derivación repite exactamente el mismo proceso. Por eso $f^{(k)}(x)=e^x$ para cualquier entero no negativo $k$."
+        ],
+        "ans": "$f^{(k)}(x)=e^x$ para todo $k\\ge0$.",
+        "error": "No multipliqués por el orden de derivación.",
+        "similar": "Derivá $e^{2x}$ tres veces.",
+        "simans": "$2e^{2x},4e^{2x},8e^{2x}$",
+        "voice": "Todas las derivadas de e elevado a x son la propia exponencial."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Polinomios de Taylor en cero",
+        "q": "a) Taylor de orden 2 de $e^x$; b) orden 3 de $\\ln(1+x)$, ambos en $a=0$.",
+        "h": "Evaluá derivadas en cero y dividí por factorial.",
+        "idea": "Evaluá las derivadas en el centro y dividí cada coeficiente por el factorial correspondiente.",
+        "steps": [
+          "El polinomio de Taylor centrado en cero (Maclaurin) se construye con los valores de las derivadas: $P_n(x)=\\sum_{k=0}^n\\frac{f^{(k)}(0)}{k!}x^k$. El orden indica la mayor potencia considerada.",
+          "Inciso a). Para $e^x$ las primeras dos derivadas son $e^x$. En cero, $f(0)=f'(0)=f''(0)=1$.",
+          "Sustituimos en la fórmula de orden 2: $P_2(x)=1+\\frac1{1!}x+\\frac1{2!}x^2=1+x+\\frac{x^2}{2}$.",
+          "Inciso b). Para $f(x)=\\ln(1+x)$, derivá sucesivamente: $f'(x)=\\frac1{1+x}$, $f''(x)=-\\frac1{(1+x)^2}$ y $f^{(3)}(x)=\\frac2{(1+x)^3}$.",
+          "Evaluá en cero: $f(0)=\\ln1=0$, $f'(0)=1$, $f''(0)=-1$ y $f^{(3)}(0)=2$.",
+          "Sustituí en Taylor de orden 3: $P_3(x)=0+x-\\frac{x^2}{2!}+\\frac{2x^3}{3!}=x-\\frac{x^2}{2}+\\frac{x^3}{3}$."
+        ],
+        "ans": "$P_2=1+x+\\frac{x^2}{2}$; $P_3=x-\\frac{x^2}{2}+\\frac{x^3}{3}$.",
+        "error": "El coeficiente cúbico de logaritmo es 2/6, no 2.",
+        "similar": "Taylor de orden 2 de $\\cos(2x)$ en cero.",
+        "simans": "$1-2x^2$",
+        "voice": "Para la exponencial los valores iniciales son uno. Para el logaritmo son cero, uno, menos uno y dos. Se divide cada derivada por su factorial."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Tres aproximaciones",
+        "q": "Aproximá a) $e^{0.2}$ con orden 2; b) $\\ln(1.1)$ con orden 3; c) $\\cos(0.3)$ con orden 2.",
+        "h": "Sustituí 0.2, 0.1 y 0.3 en los respectivos polinomios.",
+        "idea": "Evaluá las derivadas en el centro y dividí cada coeficiente por el factorial correspondiente.",
+        "steps": [
+          "Un polinomio de Maclaurin permite aproximar una función cerca de cero. Utilizamos el orden indicado, sin añadir términos de potencias superiores.",
+          "Inciso a). Para $e^x$, $P_2(x)=1+x+\\frac{x^2}{2}$. Evaluá en $x=0.2$: $1+0.2+\\frac{0.04}{2}=1.22$.",
+          "Inciso b). El argumento 1.1 se escribe como $1+0.1$, así que en $P_3(x)=x-\\frac{x^2}{2}+\\frac{x^3}{3}$ usamos $x=0.1$.",
+          "$\\ln(1.1)\\approx0.1-\\frac{0.01}{2}+\\frac{0.001}{3}\\approx0.0953333$.",
+          "Inciso c). Como $\\cos0=1$, su primera derivada en 0 es 0 y la segunda es -1, tenemos $P_2(x)=1-\\frac{x^2}{2}$. Sustituí $x=0.3$ en radianes: $1-\\frac{0.09}{2}=0.955$.",
+          "Son aproximaciones, no igualdades exactas con las funciones originales. El error suele reducirse si se usan más términos cerca del centro."
+        ],
+        "ans": "$1.22,\\;0.0953333,\\;0.955$.",
+        "error": "En el logaritmo sustituí x=0.1 porque el argumento es 1+x. Usá radianes para coseno.",
+        "similar": "Aproximá $e^{0.1}$ con orden 2.",
+        "simans": "$1.105$",
+        "voice": "Sustituí los valores en cada polinomio. Las aproximaciones son uno coma veintidós, cero coma cero nueve cinco tres tres, y cero coma nueve cinco cinco."
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Funciones y polinomios de Taylor",
+        "q": "Relacioná 1) $\\sin x$ (orden 3), 2) $\\cos x$ (orden 2), 3) $e^x$ (orden 2), 4) $\\ln(1+x)$ (orden 2), con A) $1-\\frac{x^2}{2}$, B) $x-\\frac{x^3}{6}$, C) $1+x+\\frac{x^2}{2}$, D) $x-\\frac{x^2}{2}$.",
+        "h": "Buscá los términos de grado menor o igual al orden indicado.",
+        "idea": "Cada coeficiente de Taylor se obtiene de la derivada en cero dividida entre su factorial.",
+        "steps": [
+          "Utilizá Maclaurin: $P_n(x)=\\sum_{k=0}^n\\frac{f^{(k)}(0)}{k!}x^k$. Compará los coeficientes de cada potencia con las opciones.",
+          "Seno de orden 3: sus valores de derivadas en cero son $0,1,0,-1$. Entonces $P_3=x-\\frac{x^3}{6}$, opción B.",
+          "Coseno de orden 2: los valores son $1,0,-1$. Entonces $P_2=1-\\frac{x^2}{2}$, opción A.",
+          "Exponencial de orden 2: todos los valores son 1. Entonces $P_2=1+x+\\frac{x^2}{2}$, opción C.",
+          "Logaritmo de orden 2: $f(0)=0$, $f'(0)=1$ y $f''(0)=-1$. Entonces $P_2=x-\\frac{x^2}{2}$, opción D."
+        ],
+        "ans": "1–B, 2–A, 3–C, 4–D.",
+        "error": "No confundás los polinomios de seno y coseno: uno tiene potencias impares y el otro pares.",
+        "similar": "Polinomio de orden 3 de $e^x$ en cero.",
+        "simans": "$1+x+\\frac{x^2}{2}+\\frac{x^3}{6}$.",
+        "voice": "Seno corresponde a B, coseno a A, exponencial a C y logaritmo a D."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "La matriz de las derivadas",
+    "concept": "Derivación de funciones",
+    "bridge": "Matrices y operaciones",
+    "orientation": "Derivá las componentes y organizá los resultados respetando filas y columnas.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Matriz de derivación de orden 3",
+        "q": "Sea $P=[3,-1,2]$ para $p(x)=3x^2-x+2$. Escribí $D$, calculá $P'=PD$ y la derivada.",
+        "h": "Con la convención diagonal del folleto, multiplicá por el exponente y descartá la última coordenada, que queda cero.",
+        "idea": "Derivá las componentes y organizá los resultados respetando filas y columnas.",
+        "steps": [
+          "Representamos el polinomio por los coeficientes en orden descendente de potencias: $P=[3,-1,2]$ corresponde a $3x^2-x+2$.",
+          "La regla $(cx^k)'=ckx^{k-1}$ multiplica cada coeficiente por su exponente. En la convención del folleto esto se expresa con $D=\\begin{bmatrix}2&0&0\\\\0&1&0\\\\0&0&0\\end{bmatrix}$.",
+          "Multiplicá el vector fila por la matriz: $PD=[3(2),(-1)(1),2(0)]=[6,-1,0]$.",
+          "La derivada reduce cada exponente en una unidad. Leemos las primeras dos componentes en la base $(x,1)$; el cero final es relleno. Así $p'(x)=6x-1$.",
+          "Comprobá directamente: $(3x^2)'=6x$, $(-x)'=-1$ y $(2)'=0$."
+        ],
+        "ans": "$P'=[6,-1,0],\\quad p'(x)=6x-1$.",
+        "error": "La base de salida cambia de grado: el cero final es relleno, no un término adicional.",
+        "similar": "$P=[2,4,5]$ con la misma D.",
+        "simans": "$P'=[4,4,0],\\quad p'(x)=4x+4$",
+        "voice": "La matriz diagonal tiene dos, uno y cero. Multiplicamos los coeficientes y leemos el vector de salida en grado uno: seis x menos uno."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Matriz de derivación de orden 4",
+        "q": "Para $p(x)=2x^3-5x^2+4x-1$, escribí $P,D,P'$ y $p'(x)$.",
+        "h": "Ordená los coeficientes de grado tres a cero.",
+        "idea": "Derivá las componentes y organizá los resultados respetando filas y columnas.",
+        "steps": [
+          "Escribí los coeficientes por orden de grado 3, 2, 1 y 0: $P=[2,-5,4,-1]$.",
+          "Para derivar, multiplicamos cada coeficiente por su exponente. La matriz diagonal es $D=\\operatorname{diag}(3,2,1,0)$.",
+          "Calculá $PD=[2(3),(-5)(2),4(1),(-1)(0)]=[6,-10,4,0]$.",
+          "Los primeros tres valores son los coeficientes de $x^2,x,1$ respectivamente. Por eso $p'(x)=6x^2-10x+4$.",
+          "El último cero representa la desaparición del término constante. Es la convención de salida de grado menor empleada en el cuadernillo."
+        ],
+        "ans": "$P'=[6,-10,4,0],\\quad p'=6x^2-10x+4$.",
+        "error": "No confundás el orden del vector de entrada con la base de salida.",
+        "similar": "$p(x)=x^3+2x^2-3$",
+        "simans": "$P=[1,2,0,-3],P'=[3,4,0,0],p'=3x^2+4x$",
+        "voice": "Escribimos dos, menos cinco, cuatro y menos uno. La diagonal multiplica por tres, dos, uno y cero. La derivada es seis x al cuadrado menos diez x más cuatro."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Tabla de polinomios derivados",
+        "q": "Completá $P,P',p'(x)$ para a) $x^3-2x+1$; b) $4x^2+3x-5$; c) $-2x^3+x^2+4$.",
+        "h": "Incluí coeficientes cero para potencias faltantes.",
+        "idea": "Derivá las componentes y organizá los resultados respetando filas y columnas.",
+        "steps": [
+          "Escribí los coeficientes en orden descendente incluyendo ceros de las potencias que falten. Multiplicá cada entrada por su exponente original; después reducí los exponentes en una unidad.",
+          "Inciso a). $x^3-2x+1=x^3+0x^2-2x+1$. Así $P=[1,0,-2,1]$ y $PD=[3(1),2(0),1(-2),0(1)]=[3,0,-2,0]$. Entonces $p'=3x^2-2$.",
+          "Inciso b). Para $4x^2+3x-5$, $P=[4,3,-5]$. Multiplicá por la diagonal $(2,1,0)$: $PD=[8,3,0]$. Leé la derivada en grado 1: $p'=8x+3$.",
+          "Inciso c). $-2x^3+x^2+0x+4$ da $P=[-2,1,0,4]$. Al multiplicar por los exponentes obtenemos $PD=[-6,2,0,0]$. Entonces $p'=-6x^2+2x$.",
+          "Recordá incluir el cero de un término ausente; omitirlo desplazaría los coeficientes y llevaría a una derivada incorrecta."
+        ],
+        "ans": "$3x^2-2,\\;8x+3,\\;-6x^2+2x$.",
+        "error": "No omitás ceros intermedios.",
+        "similar": "$p(x)=2x^3+5$",
+        "simans": "$[2,0,0,5]\\to[6,0,0,0],\\quad p'=6x^2$",
+        "voice": "Completá las potencias faltantes con cero, multiplicá cada coeficiente por su grado y leé la derivada."
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Polinomios y derivadas",
+        "q": "Relacioná 1) $x^3+1$, 2) $3x^2-4x$, 3) $-x^4+2x$, 4) $5x-7$, con A) $-4x^3+2$, B) $3x^2$, C) $6x-4$, D) $5$.",
+        "h": "Derivá cada monomio usando la regla de la potencia.",
+        "idea": "La derivada de una constante es cero; el exponente baja una unidad.",
+        "steps": [
+          "Derivá cada polinomio usando la regla de potencias $\\frac{d}{dx}(cx^k)=ckx^{k-1}$ y recordá que toda constante deriva a cero.",
+          "1) $x^3+1$: derivamos $x^3$ como $3x^2$ y el 1 como 0. Resultado $3x^2$, opción B.",
+          "2) $3x^2-4x$: el primer término produce $6x$ y el segundo $-4$. Resultado $6x-4$, opción C.",
+          "3) $-x^4+2x$: multiplicá el coeficiente -1 por 4 y reducí el exponente; el término lineal deriva a 2. Resultado $-4x^3+2$, opción A.",
+          "4) $5x-7$: el término lineal deriva a 5 y la constante a cero. Resultado 5, opción D."
+        ],
+        "ans": "1–B, 2–C, 3–A, 4–D.",
+        "error": "No olvidés que las constantes desaparecen al derivar.",
+        "similar": "Derivá $4x^3-2x+9$.",
+        "simans": "$12x^2-2$.",
+        "voice": "La primera se relaciona con B, la segunda con C, la tercera con A y la cuarta con D."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Diseñando funciones",
+    "concept": "Condiciones sobre funciones",
+    "bridge": "Sistemas de ecuaciones lineales",
+    "orientation": "Traducí cada condición sobre la función o sus derivadas a una ecuación para los coeficientes.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Cuadrática por tres puntos",
+        "q": "$p(x)=ax^2+bx+c$ pasa por $(0,1),(1,3),(2,7)$. Planteá sistema, matriz y determiná coeficientes.",
+        "h": "Sustituí cada par de coordenadas.",
+        "idea": "Traducí cada condición sobre la función o sus derivadas a una ecuación para los coeficientes.",
+        "steps": [
+          "La condición de pasar por un punto $(u,v)$ significa que al sustituir $x=u$ en el polinomio se obtiene $v$.",
+          "Para $(0,1)$: $p(0)=c=1$. Para $(1,3)$: $a+b+c=3$. Para $(2,7)$: $4a+2b+c=7$.",
+          "Organizá los coeficientes del sistema en columnas correspondientes a $a,b,c$: $\\begin{bmatrix}0&0&1\\\\1&1&1\\\\4&2&1\\end{bmatrix}\\begin{bmatrix}a\\\\b\\\\c\\end{bmatrix}=\\begin{bmatrix}1\\\\3\\\\7\\end{bmatrix}$.",
+          "Sustituí $c=1$ en las otras ecuaciones: $a+b=2$ y $4a+2b=6$. Dividí esta última entre 2: $2a+b=3$.",
+          "Restá $a+b=2$ de $2a+b=3$ para eliminar $b$. Obtenemos $a=1$. Sustituí en $a+b=2$: $b=1$.",
+          "El polinomio es $p(x)=x^2+x+1$. Verificá los tres puntos: $p(0)=1$, $p(1)=3$ y $p(2)=7$."
+        ],
+        "ans": "$p(x)=x^2+x+1$.",
+        "error": "Usá una columna por incógnita y mantené el mismo orden.",
+        "similar": "Cuadrática por $(0,2),(1,4),(2,8)$.",
+        "simans": "$x^2+x+2$",
+        "voice": "Sustituimos los tres puntos. La primera ecuación da c igual a uno; las otras dos dan a y b iguales a uno."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Polinomio con cuatro condiciones",
+        "q": "$p(x)=ax^3+bx^2+cx+d$, $p(0)=2,p(1)=1,p(2)=2,p'(1)=0$. Planteá, escribí en matriz y resolvé.",
+        "h": "La condición de pendiente genera una ecuación con la derivada.",
+        "idea": "Traducí cada condición sobre la función o sus derivadas a una ecuación para los coeficientes.",
+        "steps": [
+          "Cada condición sobre el valor de una función se convierte en una ecuación lineal de sus coeficientes. Las condiciones de pendiente se aplican a su derivada.",
+          "Sustituí en $p(x)=ax^3+bx^2+cx+d$: $p(0)=d=2$, $p(1)=a+b+c+d=1$ y $p(2)=8a+4b+2c+d=2$.",
+          "Derivá $p'(x)=3ax^2+2bx+c$. La condición $p'(1)=0$ da $3a+2b+c=0$.",
+          "Escribí el sistema matricial: $\\begin{bmatrix}0&0&0&1\\\\1&1&1&1\\\\8&4&2&1\\\\3&2&1&0\\end{bmatrix}\\begin{bmatrix}a\\\\b\\\\c\\\\d\\end{bmatrix}=\\begin{bmatrix}2\\\\1\\\\2\\\\0\\end{bmatrix}$.",
+          "Con $d=2$, las ecuaciones restantes son $a+b+c=-1$, $4a+2b+c=0$ y $3a+2b+c=0$ (dividimos la tercera condición original entre 2 después de sustituir $d$).",
+          "Restá las dos últimas: $a=0$. Quedan $b+c=-1$ y $2b+c=0$. Al restar, $b=1$; luego $c=-2$.",
+          "Por tanto $p(x)=x^2-2x+2$. Verificá: $p(0)=2$, $p(1)=1$, $p(2)=2$ y $p'(1)=2-2=0$. Las condiciones obligan a que el término cúbico desaparezca."
+        ],
+        "ans": "$p(x)=x^2-2x+2$. La solución es de grado 2, no estrictamente cúbica.",
+        "error": "No fuerces a distinto de cero: las condiciones obligan a a=0.",
+        "similar": "$p(x)=ax^2+bx+c$, $p(0)=3,p(1)=2,p'(1)=0$.",
+        "simans": "$p(x)=x^2-2x+3$",
+        "voice": "Las cuatro ecuaciones obligan a que el coeficiente cúbico valga cero. La solución es x al cuadrado menos dos x más dos."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Cuadrática con pendiente dada",
+        "q": "$p(1)=4,p(2)=5,p'(1)=0$ para $p(x)=ax^2+bx+c$. Planteá sistema, matriz y resolvé.",
+        "h": "La última ecuación es 2a+b=0.",
+        "idea": "Traducí cada condición sobre la función o sus derivadas a una ecuación para los coeficientes.",
+        "steps": [
+          "Sustituimos los valores de $x$ en el polinomio $p(x)=ax^2+bx+c$: $p(1)=a+b+c=4$ y $p(2)=4a+2b+c=5$.",
+          "Para la condición de pendiente, derivamos $p'(x)=2ax+b$. Así $p'(1)=2a+b=0$.",
+          "Escribimos el sistema en forma matricial: $\\begin{bmatrix}1&1&1\\\\4&2&1\\\\2&1&0\\end{bmatrix}\\begin{bmatrix}a\\\\b\\\\c\\end{bmatrix}=\\begin{bmatrix}4\\\\5\\\\0\\end{bmatrix}$.",
+          "Despejá $b=-2a$ de la tercera ecuación. En la segunda, $4a+2(-2a)+c=5$, de modo que $c=5$.",
+          "Sustituí ambos valores en la primera: $a-2a+5=4$, luego $a=1$. Por tanto $b=-2$.",
+          "La función es $p(x)=x^2-2x+5$. Comprobá: $p(1)=4$, $p(2)=5$ y $p'(1)=0$."
+        ],
+        "ans": "$p(x)=x^2-2x+5$.",
+        "error": "No olvidés que la derivada de la constante es cero.",
+        "similar": "$p(1)=3,p(2)=4,p'(1)=0$.",
+        "simans": "$p(x)=x^2-2x+4$",
+        "voice": "La condición de pendiente da b igual a menos dos a. Al sustituir obtenemos a igual a uno, b menos dos y c cinco."
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Condiciones y ecuaciones",
+        "q": "Para $p(x)=ax^2+bx+c$, relacioná 1) $p(0)=2$, 2) $p(3)=5$, 3) $p'(1)=4$, 4) $p(2)=0$ con A) $a+b=4$, B) $c=2$, C) $9a+3b+c=5$, D) $4a+2b+c=0$.",
+        "h": "Sustituí cada valor en p(x); si hay derivada, derivá antes de sustituir.",
+        "idea": "Las condiciones de valor y pendiente se convierten en ecuaciones lineales para los coeficientes.",
+        "steps": [
+          "Una condición $p(u)=v$ se obtiene evaluando el polinomio; una condición $p'(u)=v$ se obtiene evaluando su derivada. No confundás esos dos procesos.",
+          "1) $p(0)=a(0)^2+b(0)+c=c$. Si vale 2, $c=2$, opción B.",
+          "2) $p(3)=a(3)^2+b(3)+c=9a+3b+c$. Igualamos a 5, opción C.",
+          "3) Derivamos $p'(x)=2ax+b$. En 1 resulta $p'(1)=2a+b=4$. Ninguna opción impresa coincide: A omite el factor 2.",
+          "4) $p(2)=4a+2b+c$. Igualando a cero se obtiene la opción D."
+        ],
+        "ans": "1–B, 2–C, 3–ninguna ($2a+b=4$), 4–D.",
+        "error": "La opción A está incompleta: falta multiplicar a por 2.",
+        "similar": "Traducí $p'(3)=7$.",
+        "simans": "$6a+b=7$.",
+        "voice": "La primera es B, la segunda es C y la cuarta D. Para la tercera, la ecuación correcta es dos a más b igual a cuatro; hay un error en la opción A del folleto."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Encontrando soluciones",
+    "concept": "Método de Newton",
+    "bridge": "Sucesiones recursivas y convergencia",
+    "orientation": "Usá la tangente en la aproximación actual para obtener la siguiente. Verificá que la derivada no sea cero.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Newton para raíz de dos",
+        "q": "Para $f(x)=x^2-2$, calculá derivada, fórmula de Newton y $x_1$ con $x_0=1$.",
+        "h": "Usá la fórmula de Newton con la derivada.",
+        "idea": "Usá la tangente en la aproximación actual para obtener la siguiente. Verificá que la derivada no sea cero.",
+        "steps": [
+          "El método de Newton aproxima raíces de $f(x)=0$ mediante la fórmula $x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}$, siempre que el denominador no sea cero.",
+          "Para $f(x)=x^2-2$, la regla de potencias da $f'(x)=2x$.",
+          "Sustituí función y derivada: $x_{n+1}=x_n-\\frac{x_n^2-2}{2x_n}$. También se puede escribir $\\frac12(x_n+\\frac2{x_n})$.",
+          "Usá el dato $x_0=1$. Calculamos $f(1)=1-2=-1$ y $f'(1)=2$.",
+          "$x_1=1-\\frac{-1}{2}=1+\\frac12=1.5$.",
+          "La nueva aproximación es 1.5; no es todavía la raíz exacta. Cada iteración utiliza el resultado anterior y no el dato inicial otra vez."
+        ],
+        "ans": "$f'=2x,\\;x_{n+1}=\\frac12(x_n+\\frac{2}{x_n}),\\;x_1=1.5$.",
+        "error": "No dividas por una derivada igual a cero.",
+        "similar": "$f(x)=x^2-5,x_0=2$",
+        "simans": "$x_1=2.25$",
+        "voice": "La derivada es dos x. Sustituimos x sub cero igual a uno y obtenemos uno coma cinco."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Newton para cúbica",
+        "q": "$f(x)=x^3-x-1$, $x_0=1$. Derivada, iteración y $x_1,x_2$ a cuatro decimales.",
+        "h": "Calculá f y su derivada en cada nuevo valor.",
+        "idea": "Usá la tangente en la aproximación actual para obtener la siguiente. Verificá que la derivada no sea cero.",
+        "steps": [
+          "Newton utiliza la recta tangente para aproximar una raíz. La fórmula es $x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}$.",
+          "Derivá $f(x)=x^3-x-1$: $f'(x)=3x^2-1$. Sustituí: $x_{n+1}=x_n-\\frac{x_n^3-x_n-1}{3x_n^2-1}$.",
+          "Primera iteración: con $x_0=1$, tenemos $f(1)=-1$ y $f'(1)=2$. Así $x_1=1-\\frac{-1}{2}=1.5$.",
+          "Segunda iteración: usá $x_1=1.5$. Calculá $f(1.5)=3.375-1.5-1=0.875$ y $f'(1.5)=3(2.25)-1=5.75$.",
+          "$x_2=1.5-\\frac{0.875}{5.75}=1.347826\\ldots$. A cuatro decimales es $1.3478$.",
+          "No redondeés los cálculos intermedios demasiado pronto: ese error se trasladaría a las siguientes iteraciones."
+        ],
+        "ans": "$x_1=1.5000,\\;x_2=1.3478$.",
+        "error": "No reutilicés la derivada evaluada en x0.",
+        "similar": "$f(x)=x^3-2,x_0=1$",
+        "simans": "$x_1=\\frac{4}{3}$",
+        "voice": "Derivamos tres x al cuadrado menos uno. Con el valor inicial uno obtenemos uno coma cinco; la segunda iteración es uno coma tres cuatro siete ocho."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Tabla de Newton para coseno",
+        "q": "Completá la tabla $n=0,1,2,3$ para $f(x)=\\cos x-x$, $x_0=0.5$.",
+        "h": "Usá radianes y mantené precisión interna; redondeá al mostrar.",
+        "idea": "Usá la tangente en la aproximación actual para obtener la siguiente. Verificá que la derivada no sea cero.",
+        "steps": [
+          "Derivá la función: si $f(x)=\\cos x-x$, entonces $f'(x)=-\\sin x-1$. Usá radianes para calcular seno y coseno.",
+          "La iteración de Newton es $x_{n+1}=x_n-\\frac{\\cos x_n-x_n}{-\\sin x_n-1}$. Conservá la precisión interna y redondeá solo al completar la tabla.",
+          "Fila 0: $x_0=0.5000$. Se tiene $f(x_0)\\approx0.3776$, $f'(x_0)\\approx-1.4794$. Por tanto $x_1\\approx0.7552$.",
+          "Fila 1: con $x_1\\approx0.7552$, $f(x_1)\\approx-0.0271$ y $f'(x_1)\\approx-1.6854$. Resulta $x_2\\approx0.7391$.",
+          "Fila 2: con el valor no redondeado de $x_2$, $f(x_2)\\approx-0.0001$ y la iteración produce $x_3\\approx0.7391$.",
+          "Fila 3: $x_3\\approx0.7391$ y $f(x_3)\\approx0.0000$ a cuatro decimales; $x_4\\approx0.7391$.",
+          "Las aproximaciones se estabilizan cerca de $0.739085\\ldots$. Eso significa que encontramos aproximadamente un valor donde $\\cos x=x$."
+        ],
+        "ans": "$x_n\\to0.739085\\ldots$.",
+        "error": "No trabajés en grados ni redondeés en cada cálculo intermedio.",
+        "similar": "$f(x)=x^2-3,x_0=2$: una iteración.",
+        "simans": "$x_1=1.75$",
+        "voice": "La fórmula usa coseno menos x, dividido entre menos seno menos uno. Con iteraciones sucesivas converge aproximadamente a cero coma siete tres nueve uno."
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Conceptos de Newton y sucesiones",
+        "q": "Relacioná 1) Método de Newton, 2) Sucesión recursiva, 3) Convergencia, 4) Punto fijo; A) aproximación a un valor límite, B) regla que define el término siguiente en función del actual, C) valor que satisface $x^*=g(x^*)$, D) procedimiento iterativo para hallar raíces.",
+        "h": "Distinguí el proceso, la manera de definir términos, su comportamiento y el valor que permanece fijo.",
+        "idea": "Newton aplica una regla iterativa; una sucesión recursiva y un punto fijo son conceptos relacionados.",
+        "steps": [
+          "Buscá qué caracteriza a cada concepto; no te guiés solamente por palabras que suenan parecidas.",
+          "1) Método de Newton: aproxima soluciones de $f(x)=0$ mediante la derivada, así que corresponde a D, procedimiento iterativo para hallar raíces.",
+          "2) Sucesión recursiva: la regla $x_{n+1}=g(x_n)$ obtiene cada nuevo valor del anterior. Corresponde a B.",
+          "3) Convergencia: describe cuando los términos se acercan a un límite al crecer el índice. Corresponde a A.",
+          "4) Punto fijo: es un valor que permanece igual bajo la función, $g(x^*)=x^*$. Corresponde a C."
+        ],
+        "ans": "1–D, 2–B, 3–A, 4–C.",
+        "error": "Una sucesión recursiva no necesariamente converge.",
+        "similar": "¿Es $2$ un punto fijo de $g(x)=\\frac{x^2}{2}$?",
+        "simans": "Sí, $g(2)=2$.",
+        "voice": "Newton es D, sucesión recursiva B, convergencia A y punto fijo C."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Las incógnitas escondidas",
+    "concept": "Fracciones parciales",
+    "bridge": "Eliminación de variables y Gauss-Jordan",
+    "orientation": "Factorizá el denominador, planteá los numeradores desconocidos y compará coeficientes.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Sistema para fracciones parciales",
+        "q": "$\\frac{3x+5}{(x+1)(x-2)}=\\frac A{x+1}+\\frac B{x-2}$. Igualá numeradores, planteá y resolvé el sistema.",
+        "h": "Multiplicá por el denominador común.",
+        "idea": "Factorizá el denominador, planteá los numeradores desconocidos y compará coeficientes.",
+        "steps": [
+          "Para eliminar denominadores multiplicamos ambos lados por $(x+1)(x-2)$; trabajamos con $x\\ne-1,2$.",
+          "La identidad resultante es $3x+5=A(x-2)+B(x+1)$. Desarrollá: $3x+5=(A+B)x+(-2A+B)$.",
+          "Como la igualdad se cumple como identidad, igualamos coeficientes de $x$ y constantes: $A+B=3$, $-2A+B=5$.",
+          "Restá la primera ecuación de la segunda: $-3A=2$. Dividí entre -3 para obtener $A=-\\frac23$.",
+          "Sustituí en $A+B=3$: $B=3+\\frac23=\\frac{11}{3}$.",
+          "Verificación: $A+B=3$ y $-2A+B=\\frac43+\\frac{11}{3}=5$. Los coeficientes reconstruyen el numerador original."
+        ],
+        "ans": "$A=-\\frac23,\\;B=\\frac{11}3$.",
+        "error": "Cuidá el signo de -2A y verificá reuniendo fracciones.",
+        "similar": "$\\frac{2x+1}{(x+1)(x-1)}=\\frac A{x+1}+\\frac B{x-1}$",
+        "simans": "$A=\\frac{1}{2},B=\\frac{3}{2}$",
+        "voice": "Eliminamos denominadores. Las ecuaciones son A más B igual a tres y menos dos A más B igual a cinco. Se obtiene menos dos tercios y once tercios."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Sistema de tres incógnitas y Gauss-Jordan",
+        "q": "$\\frac{2x^2-3x+4}{(x-1)(x+2)}=\\frac{Ax+B}{x-1}+\\frac C{x+2}$. Igualá numeradores, planteá, escribí matriz y resolvé.",
+        "h": "Expandí (Ax+B)(x+2)+C(x-1).",
+        "idea": "Factorizá el denominador, planteá los numeradores desconocidos y compará coeficientes.",
+        "steps": [
+          "Multiplicá por $(x-1)(x+2)$, para $x\\ne1,-2$. Así $2x^2-3x+4=(Ax+B)(x+2)+C(x-1)$.",
+          "Desarrollá y agrupá por potencias: $2x^2-3x+4=Ax^2+(2A+B+C)x+(2B-C)$.",
+          "Igualá los coeficientes: $A=2$, $2A+B+C=-3$, $2B-C=4$. La matriz aumentada es $\\left[\\begin{array}{ccc|c}1&0&0&2\\\\2&1&1&-3\\\\0&2&-1&4\\end{array}\\right]$.",
+          "Eliminá la primera entrada de la fila 2 con $R_2\\gets R_2-2R_1$. Obtenemos $B+C=-7$.",
+          "Eliminá la segunda entrada de la fila 3 con $R_3\\gets R_3-2R_2$. Así $-3C=18$, y al dividir entre -3 obtenemos $C=-6$.",
+          "Sustituí $C=-6$ en $B+C=-7$: $B=-1$. La primera fila da $A=2$.",
+          "Comprueba en las ecuaciones: $2(2)-1-6=-3$ y $2(-1)-(-6)=4$. La descomposición cumple la identidad."
+        ],
+        "ans": "$A=2,\\quad B=-1,\\quad C=-6$.",
+        "error": "La fracción es impropia; el formato del folleto incorpora el cociente constante mediante Ax+B.",
+        "similar": "$\\frac{x^2+1}{(x-1)(x+2)}=\\frac{Ax+B}{x-1}+\\frac C{x+2}$",
+        "simans": "$A=1,B=-\\frac{1}{3},C=-\\frac{5}{3}$",
+        "voice": "Expandimos el numerador y comparamos tres coeficientes. Con Gauss Jordan obtenemos A igual a dos, B menos uno y C menos seis."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Tabla de descomposición",
+        "q": "a) $\\frac{2x+1}{(x-1)(x+3)}$; b) $\\frac{5x-4}{(x+2)(x-3)}$. Hallá A y B en el orden de los denominadores.",
+        "h": "Una vez eliminado el denominador, sustituí las raíces de cada factor.",
+        "idea": "Factorizá el denominador, planteá los numeradores desconocidos y compará coeficientes.",
+        "steps": [
+          "Usá la descomposición $\\frac{N(x)}{(x-r)(x-s)}=\\frac A{x-r}+\\frac B{x-s}$. Al quitar denominadores, podés evaluar en las raíces para eliminar una incógnita a la vez.",
+          "Inciso a). $2x+1=A(x+3)+B(x-1)$. En $x=1$, $3=4A$, luego $A=\\frac34$.",
+          "En $x=-3$, $-5=-4B$, así $B=\\frac54$.",
+          "Inciso b). $5x-4=A(x-3)+B(x+2)$. En $x=-2$, $-14=-5A$, por lo que $A=\\frac{14}{5}$.",
+          "En $x=3$, $11=5B$, así $B=\\frac{11}{5}$.",
+          "Esas sustituciones se hacen en la identidad polinómica obtenida al quitar denominadores, no en la fracción original, donde esos valores están excluidos."
+        ],
+        "ans": "a) $A=\\frac{3}{4},B=\\frac{5}{4}$; b) $A=\\frac{14}{5},B=\\frac{11}{5}$.",
+        "error": "El coeficiente asociado al primer denominador se obtiene anulando el otro sumando.",
+        "similar": "$\\frac1{(x-2)(x+1)}$",
+        "simans": "$\\frac{1}{3(x-2)}-\\frac{1}{3(x+1)}$",
+        "voice": "Para el primer ejercicio A vale tres cuartos y B cinco cuartos. Para el segundo A catorce quintos y B once quintos."
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Vocabulario de fracciones parciales",
+        "q": "Relacioná 1) Fracciones parciales, 2) Sistema de ecuaciones, 3) Matriz aumentada, 4) Gauss–Jordan; A) matriz del sistema con columna de términos independientes, B) método mediante operaciones elementales, C) descomposición de una fracción racional en suma de fracciones simples, D) conjunto de ecuaciones lineales con las mismas incógnitas.",
+        "h": "Separá la técnica algebraica del objeto que usamos para resolver el sistema.",
+        "idea": "La descomposición produce ecuaciones lineales; se pueden organizar en una matriz aumentada y resolver mediante operaciones elementales.",
+        "steps": [
+          "Cada concepto tiene una función distinta al resolver y organizar una descomposición racional.",
+          "1) Fracciones parciales: transforman una fracción racional en una suma de fracciones más simples. Es C.",
+          "2) Sistema de ecuaciones: reúne ecuaciones lineales con las mismas incógnitas que deben cumplirse a la vez. Es D.",
+          "3) Matriz aumentada: agrupa los coeficientes y añade a la derecha la columna de términos independientes. Es A.",
+          "4) Gauss–Jordan: usa operaciones elementales de fila para reducir una matriz y resolver el sistema. Es B."
+        ],
+        "ans": "1–C, 2–D, 3–A, 4–B.",
+        "error": "No confundás una matriz de coeficientes con una matriz aumentada.",
+        "similar": "Escribí la matriz aumentada de $x+y=3,\\ 2x-y=0$.",
+        "simans": "$\\left[\\begin{array}{cc|c}1&1&3\\\\2&-1&0\\end{array}\\right]$.",
+        "voice": "Fracciones parciales corresponde a C, sistema de ecuaciones a D, matriz aumentada a A y Gauss Jordan a B."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Integrar siguiendo patrones",
+    "concept": "Integración por partes",
+    "bridge": "Recursividad e inducción",
+    "orientation": "Escogé adecuadamente u y dv; buscá una relación que reduzca la complejidad de la integral.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Recurrencia e integrales I1 e I2",
+        "q": "Sea $I_n=\\int x^n e^x\\,dx$. Aplicá partes con $u=x^n,dv=e^x dx$, demostrá la recurrencia y calculá $I_1,I_2$.",
+        "h": "Integración por partes: integral de u dv igual a uv menos integral de v du.",
+        "idea": "Escogé adecuadamente u y dv; buscá una relación que reduzca la complejidad de la integral.",
+        "steps": [
+          "Queremos integrar un producto de una potencia de $x$ por una exponencial. Usamos integración por partes: $\\int u\\,dv=uv-\\int v\\,du$.",
+          "Elegí $u=x^n$ porque al derivarlo baja su grado, y $dv=e^x\\,dx$ porque se integra fácilmente. Así $du=nx^{n-1}\\,dx$ y $v=e^x$.",
+          "Sustituí en partes: $I_n=x^ne^x-n\\int x^{n-1}e^x\\,dx$. La última integral es $I_{n-1}$. De aquí surge la recurrencia $I_n=x^ne^x-nI_{n-1}$, hasta una constante.",
+          "Tomamos como representante inicial $I_0=e^x$ sin constante; añadiremos $C$ al final. Para $n=1$: $I_1=xe^x-e^x=e^x(x-1)+C$.",
+          "Para $n=2$: $I_2=x^2e^x-2e^x(x-1)+C$.",
+          "Desarrollá y sacá factor común: $I_2=e^x(x^2-2x+2)+C$. Verificá derivando: la regla del producto devuelve $x^2e^x$."
+        ],
+        "ans": "$I_1=e^x(x-1)+C$, $I_2=e^x(x^2-2x+2)+C$.",
+        "error": "Usá representantes sin constante durante la recurrencia y agregá C al final.",
+        "similar": "$\\int x e^{2x}dx$",
+        "simans": "$\\frac{e^{2x}}4(2x-1)+C$",
+        "voice": "Elegimos u igual a x elevado a n y dv igual a e a la x. Sale la recurrencia. Aplicándola, tenemos e a la x por x menos uno y e a la x por x cuadrado menos dos x más dos."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Integrales por partes y verificación",
+        "q": "Calculá $\\int xe^x dx$, $\\int x^2e^x dx$ y verificá $I_n=x^ne^x-nI_{n-1}$.",
+        "h": "Aplicá partes una vez al primer ejercicio y dos al segundo.",
+        "idea": "Escogé adecuadamente u y dv; buscá una relación que reduzca la complejidad de la integral.",
+        "steps": [
+          "Primera integral. En $\\int xe^x\\,dx$, escogemos $u=x$, $dv=e^x\\,dx$. Entonces $du=dx$ y $v=e^x$.",
+          "Aplicá partes: $\\int xe^x\\,dx=xe^x-\\int e^x\\,dx=xe^x-e^x+C=e^x(x-1)+C$.",
+          "Segunda integral. Para $\\int x^2e^x\\,dx$, escogé $u=x^2$, $dv=e^x\\,dx$. Entonces $du=2x\\,dx$, $v=e^x$.",
+          "La regla da $\\int x^2e^x\\,dx=x^2e^x-2\\int xe^x\\,dx$. Podemos reutilizar la primera integral: $x^2e^x-2e^x(x-1)+C=e^x(x^2-2x+2)+C$.",
+          "Con representantes sin la constante, la relación $I_n=x^ne^x-nI_{n-1}$ reproduce exactamente ambos resultados. Añadimos una única constante arbitraria al final."
+        ],
+        "ans": "$I_1=e^x(x-1)+C$, $I_2=e^x(x^2-2x+2)+C$.",
+        "error": "No olvidés el factor dos al derivar x cuadrado.",
+        "similar": "$\\int x e^{-x}dx$",
+        "simans": "$-e^{-x}(x+1)+C$",
+        "voice": "Resolvemos por partes. La primera integral es e a la x por x menos uno. La segunda es e a la x por x cuadrado menos dos x más dos. Ambas satisfacen la recurrencia."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Tabla de integrales de orden 0 a 3",
+        "q": "Completá $I_n=\\int x^ne^x dx$ para $n=0,1,2,3$.",
+        "h": "Cada fila se obtiene de la anterior.",
+        "idea": "Escogé adecuadamente u y dv; buscá una relación que reduzca la complejidad de la integral.",
+        "steps": [
+          "La recurrencia de integración por partes $I_n=x^ne^x-nI_{n-1}$ reduce el grado de la potencia en cada paso. Construimos las filas usando la anterior, sin repetir todo el procedimiento.",
+          "Para $n=0$, $I_0=\\int e^x\\,dx=e^x+C$.",
+          "Para $n=1$, sustituí el representante sin constante de $I_0$: $I_1=xe^x-e^x+C=e^x(x-1)+C$.",
+          "Para $n=2$, usa $I_1$: $I_2=x^2e^x-2e^x(x-1)+C=e^x(x^2-2x+2)+C$.",
+          "Para $n=3$, usa $I_2$: $I_3=x^3e^x-3e^x(x^2-2x+2)+C$.",
+          "Distribuí el factor -3 y extraé $e^x$: $I_3=e^x(x^3-3x^2+6x-6)+C$.",
+          "Comprobación: al derivar el último resultado por la regla del producto, los términos de grados menores se cancelan y queda $x^3e^x$."
+        ],
+        "ans": "$I_0=e^x+C$; $I_1=e^x(x-1)+C$; $I_2=e^x(x^2-2x+2)+C$; $I_3=e^x(x^3-3x^2+6x-6)+C$.",
+        "error": "No multipliqués las constantes arbitrarias; absorbé todo en C.",
+        "similar": "$\\int x^2 e^{-x} dx$",
+        "simans": "$-e^{-x}(x^2+2x+2)+C$",
+        "voice": "Las cuatro filas siguen el patrón de la integración por partes. La tercera potencia da e a la x por x al cubo menos tres x al cuadrado más seis x menos seis."
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Integración, recurrencia e inducción",
+        "q": "Relacioná 1) Integración por partes, 2) Relación recursiva, 3) Sucesión $\\{I_n\\}$, 4) Inducción matemática; A) método para demostrar fórmulas para todos los naturales, B) familia $I_n=\\int x^ne^x dx$, C) fórmula de $I_n$ en función de $I_{n-1}$, D) técnica $\\int u\\,dv=uv-\\int v\\,du$.",
+        "h": "Identificá la técnica de cálculo, el patrón entre términos, la familia de integrales y el método de demostración.",
+        "idea": "La recurrencia surge de integración por partes y puede justificarse con inducción.",
+        "steps": [
+          "1) Integración por partes: transforma la integral de un producto usando $\\int u\\,dv=uv-\\int v\\,du$. Por eso corresponde a D.",
+          "2) Relación recursiva: expresa una cantidad nueva usando la anterior. La relación entre $I_n$ e $I_{n-1}$ corresponde a C.",
+          "3) Sucesión de integrales: es una familia indexada por $n$, $I_n=\\int x^ne^x\\,dx$, opción B.",
+          "4) Inducción matemática: demuestra afirmaciones para todos los naturales mediante caso base y paso inductivo. Opción A."
+        ],
+        "ans": "1–D, 2–C, 3–B, 4–A.",
+        "error": "Una recurrencia define términos; una inducción demuestra una propiedad.",
+        "similar": "Identificá el carácter de $a_n=2a_{n-1}+1$.",
+        "simans": "Es una relación recursiva.",
+        "voice": "Integración por partes es D, relación recursiva C, sucesión de integrales B e inducción A."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "La matriz de las integrales",
+    "concept": "Integración de polinomios",
+    "bridge": "Representación matricial",
+    "orientation": "Integrá las potencias de la variable y registrá los coeficientes; no olvidés la constante.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Vector y matriz de integración",
+        "q": "$p(x)=1+4x-2x^2$. Escribí $a,T$ para $n=2$ y calculá $Ta$.",
+        "h": "En esta misión, los coeficientes se ordenan de menor a mayor grado.",
+        "idea": "Integrá las potencias de la variable y registrá los coeficientes; no olvidés la constante.",
+        "steps": [
+          "La integral de cada potencia se calcula con $\\int x^k\\,dx=\\frac{x^{k+1}}{k+1}+C$ para $k\\ne-1$. Por eso dividir los coeficientes entre $k+1$ produce los nuevos coeficientes.",
+          "Escribí el vector en orden ascendente de grados 0, 1 y 2: $a=[1,4,-2]^T$.",
+          "La matriz de integración para esos grados es $T=\\operatorname{diag}(1,\\frac12,\\frac13)$.",
+          "Multiplicá cada entrada por su diagonal: $Ta=[1(1),\\frac12(4),\\frac13(-2)]^T=[1,2,-\\frac23]^T$.",
+          "Las nuevas potencias son $x,x^2,x^3$, porque integrar aumenta el grado en uno. Por tanto una primitiva es $x+2x^2-\\frac23x^3+C$."
+        ],
+        "ans": "$Ta=[1,2,-\\frac23]^T$; $\\int p(x)\\,dx=x+2x^2-\\frac23x^3+C$.",
+        "error": "No ordenés los coeficientes de mayor a menor, como en la misión de derivadas.",
+        "similar": "$p(x)=2+6x+3x^2$",
+        "simans": "$Ta=[2,3,1]^T$",
+        "voice": "El vector es uno, cuatro, menos dos. Multiplicamos por uno, un medio y un tercio. Resulta uno, dos y menos dos tercios."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Integración de polinomio cúbico",
+        "q": "$p(x)=-1+2x+x^3$. Escribí $a,T$ para $n=3$ y hallá la integral.",
+        "h": "Insertá cero en la posición de x cuadrado.",
+        "idea": "Integrá las potencias de la variable y registrá los coeficientes; no olvidés la constante.",
+        "steps": [
+          "Escribí el polinomio en grados ascendentes, incluyendo el término ausente: $p(x)=-1+2x+0x^2+x^3$. Su vector es $a=[-1,2,0,1]^T$.",
+          "Integrar el monomio de grado $k$ implica dividir su coeficiente entre $k+1$ y aumentar el exponente en 1. Para grados 0 a 3 usamos $T=\\operatorname{diag}(1,\\frac12,\\frac13,\\frac14)$.",
+          "Multiplicá la matriz por el vector: $Ta=[-1,1,0,\\frac14]^T$.",
+          "Leé las nuevas entradas en la base $(x,x^2,x^3,x^4)$, no en la base original: $\\int p(x)\\,dx=-x+x^2+\\frac{x^4}{4}+C$.",
+          "Verificá derivando: $(-x+x^2+\\frac{x^4}{4}+C)'=-1+2x+x^3$, el polinomio del enunciado."
+        ],
+        "ans": "$-x+x^2+\\frac{x^4}4+C$.",
+        "error": "Ta contiene coeficientes de x hasta x a la cuarta, no de la constante.",
+        "similar": "$p(x)=1+3x^2+x^3$",
+        "simans": "$x+x^3+\\frac{x^4}{4}+C$",
+        "voice": "El vector incluye un cero para x cuadrado. La matriz divide por uno, dos, tres y cuatro. La integral es menos x más x al cuadrado más x a la cuarta sobre cuatro, más C."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Tabla de vectores, productos e integrales",
+        "q": "Calculá $a,Ta,\\int p(x)dx$ para a) $3+x$; b) $-2x+5x^2$; c) $1-4x+x^3$.",
+        "h": "Ordená de menor a mayor grado y añadí ceros faltantes.",
+        "idea": "Integrá las potencias de la variable y registrá los coeficientes; no olvidés la constante.",
+        "steps": [
+          "En cada inciso, escribí los coeficientes en orden ascendente y dividí cada uno por su posición de grado más uno. Las potencias de la primitiva empiezan en $x$, no en la constante.",
+          "Inciso a). $3+x$ tiene $a=[3,1]^T$. Entonces $Ta=[\\frac31,\\frac12]^T=[3,\\frac12]^T$; la primitiva es $3x+\\frac{x^2}{2}+C$.",
+          "Inciso b). Para $0-2x+5x^2$, $a=[0,-2,5]^T$. Así $Ta=[0,-1,\\frac53]^T$ y la primitiva es $-x^2+\\frac53x^3+C$.",
+          "Inciso c). Para $1-4x+0x^2+x^3$, $a=[1,-4,0,1]^T$. Así $Ta=[1,-2,0,\\frac14]^T$.",
+          "Leé los coeficientes en grados 1 a 4: $\\int(1-4x+x^3)\\,dx=x-2x^2+\\frac{x^4}4+C$.",
+          "En todos los casos añadimos $C$, porque cualquier constante desaparece al derivar."
+        ],
+        "ans": "$3x+\\frac{x^2}{2}+C$; $-x^2+\\frac{5x^3}{3}+C$; $x-2x^2+\\frac{x^4}{4}+C$.",
+        "error": "La constante de integración no sale de la matriz.",
+        "similar": "$p(x)=4+2x^2$",
+        "simans": "$a=[4,0,2]^T,\\;Ta=[4,0,\\frac{2}{3}]^T,\\;4x+\\frac{2x^3}{3}+C$",
+        "voice": "En cada fila organizamos los coeficientes, dividimos por la potencia integrada y escribimos el polinomio de salida más C."
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Matriz de integración y linealidad",
+        "q": "Relacioná 1) Matriz de integración, 2) Transformación lineal, 3) Vector de coeficientes, 4) Integral de un polinomio; A) vector que contiene los coeficientes, B) operación con $T(p+q)=T(p)+T(q)$ y $T(\\alpha p)=\\alpha T(p)$, C) matriz con entradas diagonales $1,\\frac{1}{2},\\ldots,\\frac{1}{n+1}$, D) polinomio cuyos coeficientes se obtienen de $Ta$.",
+        "h": "Identificá cuál describe una matriz, una propiedad, un vector y un resultado.",
+        "idea": "Elegir antiderivadas con constante cero define una transformación lineal; la constante de integración puede añadirse al final.",
+        "steps": [
+          "1) Matriz de integración: multiplica cada coeficiente por $\\frac1{k+1}$, por eso tiene diagonal $1,\\frac12,\\ldots,\\frac1{n+1}$. Opción C.",
+          "2) Transformación lineal: conserva sumas y multiplicación por escalares, $T(p+q)=T(p)+T(q)$ y $T(\\alpha p)=\\alpha T(p)$. Opción B.",
+          "3) Vector de coeficientes: organiza los números que multiplican las potencias del polinomio, incluso coeficientes cero. Opción A.",
+          "4) Integral de un polinomio: se construye con los coeficientes de $Ta$ usando grados de salida superiores. Opción D; además se añade la constante arbitraria."
+        ],
+        "ans": "1–C, 2–B, 3–A, 4–D.",
+        "error": "La constante arbitraria no forma parte de Ta.",
+        "similar": "Escribí el vector de coeficientes de $p(x)=2+3x^2$ en orden ascendente.",
+        "simans": "$[2,0,3]^T$.",
+        "voice": "Matriz de integración es C, transformación lineal B, vector de coeficientes A e integral de un polinomio D."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Más allá de los números reales",
+    "concept": "Integración y factorización",
+    "bridge": "Números complejos",
+    "orientation": "Identificá si los factores se pueden descomponer en los reales o necesitan raíces complejas.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Forma compleja y potencias de i",
+        "q": "a) Escribí en forma $a+bi$: $3-4i$, $-2+5i$, $7$, $6i$. b) Calculá $i^2,i^3,i^4,i^5$.",
+        "h": "Completá coeficientes cero; recordá que i al cuadrado es menos uno.",
+        "idea": "Identificá si los factores se pueden descomponer en los reales o necesitan raíces complejas.",
+        "steps": [
+          "Un número complejo se escribe $a+bi$, donde $a$ es la parte real, $b$ es el coeficiente de la parte imaginaria e $i^2=-1$.",
+          "Inciso a). $3-4i=3+(-4)i$, por lo que $a=3,b=-4$. En $-2+5i$ tenemos $a=-2,b=5$.",
+          "El número real 7 puede escribirse $7+0i$. El número $6i$ puede escribirse $0+6i$. Sus pares de coeficientes son $(7,0)$ y $(0,6)$.",
+          "Inciso b). Partimos de la definición $i^2=-1$.",
+          "Multiplicá por $i$: $i^3=i^2i=(-1)i=-i$. Luego $i^4=i^3i=(-i)i=-i^2=1$.",
+          "Finalmente $i^5=i^4i=i$. El patrón se repite cada cuatro potencias."
+        ],
+        "ans": "Coeficientes $(3,-4),(-2,5),(7,0),(0,6)$; potencias $-1,-i,1,i$.",
+        "error": "La unidad imaginaria no es un número real.",
+        "similar": "Calculá $i^6$ y $i^7$.",
+        "simans": "$-1,-i$",
+        "voice": "Completamos la parte real o imaginaria con cero cuando hace falta. Las potencias de i repiten un ciclo de cuatro: menos uno, menos i, uno, i."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Factorización compleja, fracciones e integral",
+        "q": "$p(x)=x^2+4$. Factoriza en $\\mathbb C$, escribí raíces, descomponé $\\frac{1}{x^2+4}$ y hallá su integral.",
+        "h": "Usá diferencia de cuadrados con (2i) al cuadrado igual a menos cuatro.",
+        "idea": "Identificá si los factores se pueden descomponer en los reales o necesitan raíces complejas.",
+        "steps": [
+          "Para encontrar raíces de $x^2+4$, resolvé $x^2=-4=4i^2$. En los complejos obtenemos $x=\\pm2i$. Por tanto $x^2+4=(x-2i)(x+2i)$.",
+          "Planteamos $\\frac1{(x-2i)(x+2i)}=\\frac A{x-2i}+\\frac B{x+2i}$. Al quitar denominadores: $1=A(x+2i)+B(x-2i)$.",
+          "Agrupá términos: $1=(A+B)x+2i(A-B)$. Igualá coeficientes: $A+B=0$ y $2i(A-B)=1$.",
+          "De la primera, $B=-A$. Sustituyendo: $4iA=1$, por tanto $A=\\frac1{4i}$ y $B=-\\frac1{4i}$.",
+          "La descomposición es $\\frac1{x^2+4}=\\frac1{4i}\\left(\\frac1{x-2i}-\\frac1{x+2i}\\right)$.",
+          "Para integrar con una expresión real, usá $u=\\frac x2$, de modo que $x=2u$ y $dx=2du$. El denominador se transforma en $4(u^2+1)$.",
+          "$\\int\\frac{dx}{x^2+4}=\\frac12\\int\\frac{du}{1+u^2}=\\frac12\\arctan u+C$. Sustituí $u=\\frac x2$.",
+          "Verificá derivando con regla de la cadena: $\\frac12\\frac{\\frac12}{1+(\\frac x2)^2}=\\frac1{x^2+4}$."
+        ],
+        "ans": "$\\frac12\\arctan(\\frac{x}{2})+C$.",
+        "error": "Los logaritmos complejos requieren elegir ramas; la sustitución real evita esa dificultad.",
+        "similar": "$\\int\\frac{dx}{x^2+25}$",
+        "simans": "$\\frac15\\arctan(\\frac{x}{5})+C$",
+        "voice": "Las raíces son dos i y menos dos i. Las fracciones tienen coeficientes uno sobre cuatro i y su opuesto. La integral real es un medio de arcotangente de x sobre dos más C."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Tabla de factores y raíces complejas",
+        "q": "Factorizá en $\\mathbb C$ y hallá las raíces: a) $x^2+1$; b) $x^2+4$; c) $x^2-6x+10$.",
+        "h": "Completá el cuadrado en el último ejercicio.",
+        "idea": "Identificá si los factores se pueden descomponer en los reales o necesitan raíces complejas.",
+        "steps": [
+          "Una diferencia de cuadrados se factoriza como $u^2-v^2=(u-v)(u+v)$. Como $i^2=-1$, podemos usar esta identidad con cuadrados negativos.",
+          "Inciso a). $x^2+1=x^2-i^2=(x-i)(x+i)$. Al igualar cada factor a cero, raíces $x=\\pm i$.",
+          "Inciso b). $x^2+4=x^2-(2i)^2=(x-2i)(x+2i)$; raíces $x=\\pm2i$.",
+          "Inciso c). Completá el cuadrado: $x^2-6x+10=(x-3)^2+1$, pues $(x-3)^2=x^2-6x+9$.",
+          "Factorizá como diferencia de cuadrados complejos: $(x-3)^2-i^2=(x-3-i)(x-3+i)$. Igualando cada factor a cero: $x=3\\pm i$.",
+          "Los tres polinomios tienen dos raíces conjugadas no reales."
+        ],
+        "ans": "$\\pm i,\\;\\pm2i,\\;3\\pm i$.",
+        "error": "No perdás el desplazamiento de tres al completar el cuadrado.",
+        "similar": "$x^2-8x+20$",
+        "simans": "$(x-4-2i)(x-4+2i)$; $4\\pm2i$",
+        "voice": "Los dos primeros polinomios tienen raíces imaginarias puras. El último se transforma en x menos tres al cuadrado más uno, y tiene raíces tres más o menos i."
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Complejos, factorización e integración",
+        "q": "Relacioná 1) Número complejo, 2) Unidad imaginaria, 3) Factorización en $\\mathbb C$, 4) Integración racional; A) producto de factores lineales complejos, B) número $i$ que cumple $i^2=-1$, C) número $a+bi$ con $a,b\\in\\mathbb R$, D) método que utiliza descomposición en fracciones parciales.",
+        "h": "Diferenciá el tipo de número, la unidad, la factorización y la técnica de integración.",
+        "idea": "Los números complejos permiten factorizar polinomios que no tienen raíces reales.",
+        "steps": [
+          "1) Número complejo: puede escribirse $a+bi$ con $a,b\\in\\mathbb R$. Corresponde a C.",
+          "2) Unidad imaginaria: se define por $i^2=-1$; esta propiedad permite resolver ecuaciones como $x^2+1=0$. Corresponde a B.",
+          "3) Factorización en $\\mathbb C$: mediante raíces complejas, un polinomio se puede descomponer en factores lineales sobre los complejos. Corresponde a A.",
+          "4) Integración racional: una técnica frecuente consiste en descomponer la función racional en fracciones parciales más fáciles de integrar. Corresponde a D."
+        ],
+        "ans": "1–C, 2–B, 3–A, 4–D.",
+        "error": "La integración racional no se limita a una sola técnica, aunque aquí se vincula con fracciones parciales.",
+        "similar": "¿Cuál es la parte imaginaria de $5-7i$?",
+        "simans": "$-7$.",
+        "voice": "Número complejo es C, unidad imaginaria B, factorización en complejos A e integración racional D."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "La magia de la cancelación",
+    "concept": "Fracciones parciales y sumas",
+    "bridge": "Series telescópicas",
+    "orientation": "Escribí las primeras sumas parciales y observá cuáles términos se cancelan.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Cuatro descomposiciones",
+        "q": "Descomponé: a) $\\frac{1}{x^2-4}$; b) $\\frac{2x}{x^2-1}$; c) $\\frac{3}{x^2+3x+2}$; d) $\\frac{x+1}{x^2-x-2}$.",
+        "h": "Factorizá los denominadores y compará numeradores.",
+        "idea": "Escribí las primeras sumas parciales y observá cuáles términos se cancelan.",
+        "steps": [
+          "Factorizá el denominador antes de descomponer. Para factores lineales distintos, asociamos una fracción simple a cada factor. Trabajamos en el dominio original de cada expresión.",
+          "Inciso a). $x^2-4=(x-2)(x+2)$. Quitando denominadores: $1=A(x+2)+B(x-2)$.",
+          "En $x=2$, $1=4A$; en $x=-2$, $1=-4B$. Así $A=\\frac14$, $B=-\\frac14$. Resultado: $\\frac1{4(x-2)}-\\frac1{4(x+2)}$.",
+          "Inciso b). $x^2-1=(x-1)(x+1)$. La identidad es $2x=A(x+1)+B(x-1)$. Con $x=1$ obtenemos $A=1$; con $x=-1$, $B=1$. Entonces $\\frac1{x-1}+\\frac1{x+1}$.",
+          "Inciso c). $x^2+3x+2=(x+1)(x+2)$. La identidad es $3=A(x+2)+B(x+1)$. En $x=-1$, $A=3$; en $x=-2$, $B=-3$. Entonces $\\frac3{x+1}-\\frac3{x+2}$.",
+          "Inciso d). $x^2-x-2=(x-2)(x+1)$. Cancelá el factor común: $\\frac{x+1}{(x-2)(x+1)}=\\frac1{x-2}$.",
+          "La cancelación no cambia el dominio original: en d) se mantienen las restricciones $x\\ne-1,2$. En los demás casos se excluyen igualmente los ceros del denominador."
+        ],
+        "ans": "a) $\\frac{1}{4(x-2)}-\\frac{1}{4(x+2)}$; b) $\\frac1{x-1}+\\frac1{x+1}$; c) $\\frac3{x+1}-\\frac3{x+2}$; d) $\\frac1{x-2}$ (dominio original).",
+        "error": "No olvidés las restricciones de dominio cuando cancelás.",
+        "similar": "$\\frac{1}{x^2-9}$",
+        "simans": "$\\frac1{6(x-3)}-\\frac1{6(x+3)}$",
+        "voice": "Factorizamos y resolvemos los coeficientes. En el último ejercicio se cancela x más uno, pero conservamos la restricción de dominio."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Sumas telescópicas",
+        "q": "$S_n=\\sum_{k=1}^n(\\frac{1}{k}-\\frac{1}{k+1})$. Escribí cinco términos, cancelá y obtené fórmula general.",
+        "h": "Escribí los sumandos consecutivos; observá que el segundo término de uno se cancela con el primero del siguiente.",
+        "idea": "Escribí las primeras sumas parciales y observá cuáles términos se cancelan.",
+        "steps": [
+          "La expresión $S_n=\\sum_{k=1}^n(\\frac1k-\\frac1{k+1})$ es una suma finita. Cada sumando tiene una parte positiva y una negativa que coincide con parte del siguiente.",
+          "Escribí los cinco primeros sustituyendo $k=1,2,3,4,5$: $S_5=(1-\\frac12)+(\\frac12-\\frac13)+(\\frac13-\\frac14)+(\\frac14-\\frac15)+(\\frac15-\\frac16)$.",
+          "Observá que $-\\frac12$ se cancela con $+\\frac12$, $-\\frac13$ con $+\\frac13$, y así sucesivamente. Solo quedan el primero y el último: $S_5=1-\\frac16=\\frac56$.",
+          "Para cualquier $n$, los términos interiores se eliminan del mismo modo: $S_n=(1-\\frac12)+(\\frac12-\\frac13)+\\cdots+(\\frac1n-\\frac1{n+1})$.",
+          "La fórmula general es $S_n=1-\\frac1{n+1}=\\frac n{n+1}$. Comprobá con $n=5$: recuperamos $\\frac56$."
+        ],
+        "ans": "$S_n=1-\\frac1{n+1}$.",
+        "error": "No confundás el último término de la suma con el último término que queda tras cancelar.",
+        "similar": "$\\sum_{k=1}^n(\\frac{1}{k+2}-\\frac{1}{k+3})$",
+        "simans": "$\\frac{1}{3}-\\frac{1}{n+3}$",
+        "voice": "Escribimos cinco sumandos. Todos los términos internos se cancelan, quedan uno y menos un sexto. En general queda uno menos uno sobre n más uno."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Tabla: descomponer e integrar",
+        "q": "a) $\\frac{1}{x^2-1}$; b) $\\frac{2x+1}{x^2-4}$; c) $\\frac{1}{x^2+3x+2}$. Descomponé, integrá y simplificá.",
+        "h": "Después de encontrar fracciones parciales, integrá cada factor lineal como logaritmo.",
+        "idea": "Escribí las primeras sumas parciales y observá cuáles términos se cancelan.",
+        "steps": [
+          "En cada caso factorizar permite escribir el integrando como suma de términos de la forma $\\frac A{x-r}$. La regla de integración es $\\int\\frac{dx}{x-r}=\\ln|x-r|+C$.",
+          "Inciso a). Quitá denominadores en $\\frac1{(x-1)(x+1)}$: $1=A(x+1)+B(x-1)$. Evaluá en 1 y -1, obteniendo $A=\\frac12$, $B=-\\frac12$.",
+          "Integra por separado: $\\frac12\\ln|x-1|-\\frac12\\ln|x+1|+C=\\frac12\\ln\\left|\\frac{x-1}{x+1}\\right|+C$.",
+          "Inciso b). $x^2-4=(x-2)(x+2)$. En la identidad $2x+1=A(x+2)+B(x-2)$, igualá coeficientes: $A+B=2$ y $2A-2B=1$. De aquí $A=\\frac54$, $B=\\frac34$.",
+          "Integra el cociente descompuesto: $\\int\\left(\\frac5{4(x-2)}+\\frac3{4(x+2)}\\right)dx=\\frac54\\ln|x-2|+\\frac34\\ln|x+2|+C$.",
+          "Inciso c). $x^2+3x+2=(x+1)(x+2)$. La identidad $1=A(x+2)+B(x+1)$ proporciona $A=1$ en $x=-1$ y $B=-1$ en $x=-2$.",
+          "La integral es $\\ln|x+1|-\\ln|x+2|+C=\\ln\\left|\\frac{x+1}{x+2}\\right|+C$.",
+          "Los logaritmos necesitan valor absoluto. Cada primitiva se entiende en un intervalo que no contiene ceros del denominador original."
+        ],
+        "ans": "a) $\\frac12\\ln\\left|\\frac{x-1}{x+1}\\right|+C$; b) $\\frac54\\ln|x-2|+\\frac34\\ln|x+2|+C$; c) $\\ln\\left|\\frac{x+1}{x+2}\\right|+C$.",
+        "error": "Incluí valores absolutos y constante en cada intervalo del dominio.",
+        "similar": "$\\int\\frac{dx}{(x-3)(x+2)}$",
+        "simans": "$\\frac15\\ln\\left|\\frac{x-3}{x+2}\\right|+C$",
+        "voice": "Los denominadores se factorizan en productos lineales. Integramos cada fracción como logaritmo con valor absoluto y sumamos la constante."
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Fracciones, telescopaje y cancelación",
+        "q": "Relacioná 1) Fracciones parciales, 2) Serie telescópica, 3) Cancelación de términos, 4) Integración racional; A) términos consecutivos que se eliminan, B) serie cuya suma se simplifica, C) descomposición de una fracción racional en fracciones simples, D) integración de una función racional con fracciones parciales.",
+        "h": "Pensá qué es una técnica algebraica, una clase de serie, una operación de cancelación y una aplicación al cálculo.",
+        "idea": "Las fracciones parciales pueden generar términos que se cancelan en sumas telescópicas.",
+        "steps": [
+          "1) Fracciones parciales: separan una función racional en fracciones más sencillas. Corresponde a C.",
+          "2) Serie telescópica: sus términos se organizan de forma que muchas partes se eliminan al sumar. Corresponde a B.",
+          "3) Cancelación de términos: una cantidad positiva y la misma negativa tienen suma cero. Es el mecanismo de una suma telescópica, opción A.",
+          "4) Integración racional: utiliza, entre otras técnicas, descomposición en fracciones parciales y la integral de cada término. Opción D."
+        ],
+        "ans": "1–C, 2–B, 3–A, 4–D.",
+        "error": "La cancelación solo elimina términos opuestos, no cualquier par de sumandos.",
+        "similar": "Simplificá $(5-3)+(3-1)$.",
+        "simans": "$4$.",
+        "voice": "Fracciones parciales es C, serie telescópica B, cancelación de términos A e integración racional D."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "¿Hasta dónde podemos sumar?",
+    "concept": "Integrales impropias",
+    "bridge": "Convergencia de series",
+    "orientation": "Convertí la integral impropia en un límite. No supongás convergencia antes de calcularlo.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Clasificar integrales propias e impropias",
+        "q": "Clasificá a) $\\int_0^1\\frac{dx}{\\sqrt x}$; b) $\\int_1^\\infty\\frac{dx}{x}$; c) $\\int_2^\\infty\\frac{dx}{x^3}$; d) $\\int_{-1}^1\\frac{dx}{x^2+1}$.",
+        "h": "Revisá si el intervalo es acotado y la función continua en todos sus puntos.",
+        "idea": "Convertí la integral impropia en un límite. No supongás convergencia antes de calcularlo.",
+        "steps": [
+          "Una integral es propia cuando su intervalo es finito y la función es continua en él. Si hay un extremo infinito o una singularidad que hace indefinida o no acotada la función, se trata como impropia mediante límites.",
+          "Inciso a). En $\\int_0^1\\frac{dx}{\\sqrt x}$, la función no existe en $x=0$ y crece sin cota al acercarse por la derecha. Es impropia; se define como $\\lim_{a\\to0^+}\\int_a^1\\frac{dx}{\\sqrt x}$.",
+          "Inciso b). El extremo de $\\int_1^\\infty\\frac{dx}{x}$ es infinito. Es impropia; se reemplaza infinito por una variable y se toma el límite.",
+          "Inciso c). Por la misma razón, $\\int_2^\\infty\\frac{dx}{x^3}$ es impropia aunque la función sea continua para $x\\ge2$.",
+          "Inciso d). $\\int_{-1}^1\\frac{dx}{x^2+1}$ tiene extremos finitos y $x^2+1\\ge1$; el integrando es continuo en todo el intervalo. Es propia.",
+          "Recordá: clasificarla como impropia no dice todavía si converge o diverge; ese es otro cálculo."
+        ],
+        "ans": "a), b), c) impropias; d) propia.",
+        "error": "Impropia no significa necesariamente divergente.",
+        "similar": "$\\int_0^2\\frac{dx}{x-1}$: ¿propia?",
+        "simans": "Impropia por discontinuidad interior $x=1$.",
+        "voice": "La primera tiene una discontinuidad en el extremo cero. La segunda y la tercera tienen intervalo infinito. La cuarta es propia porque la función es continua en un intervalo cerrado y acotado."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "p-series e integrales asociadas",
+        "q": "Para $\\sum_{n=1}^\\infty \\frac{1}{n^p}$, estudiá $p=1,\\frac{3}{2},4$ y las integrales asociadas $\\int_1^\\infty x^{-p}dx$.",
+        "h": "La p-serie converge exactamente cuando p es mayor que uno.",
+        "idea": "Convertí la integral impropia en un límite. No supongás convergencia antes de calcularlo.",
+        "steps": [
+          "Una p-serie es $\\sum_{n=1}^\\infty\\frac1{n^p}$. El criterio dice que converge si $p>1$ y diverge si $p\\le1$. Para los exponentes positivos de este ejercicio se relaciona con la integral por el criterio integral: el integrando es positivo, continuo y decreciente en $[1,\\infty)$.",
+          "Para $p=1$, la integral asociada es $\\lim_{b\\to\\infty}\\int_1^b\\frac{dx}{x}=\\lim_{b\\to\\infty}(\\ln b-\\ln1)=+\\infty$. La integral y la serie armónica divergen.",
+          "Para $p=\\frac32$, la primitiva de $x^{-\\frac32}$ es $-2x^{-\\frac12}$. Evaluá: $\\lim_{b\\to\\infty}(-\\frac2{\\sqrt b}+2)=2$. Como es finita, la serie converge.",
+          "Para $p=4$, la primitiva de $x^{-4}$ es $-\\frac1{3x^3}$. Evaluá: $\\lim_{b\\to\\infty}(-\\frac1{3b^3}+\\frac13)=\\frac13$. La serie converge.",
+          "El criterio integral permite decidir la convergencia; los valores 2 y $\\frac13$ son valores de las integrales, no necesariamente los valores de las series."
+        ],
+        "ans": "$p=1$ diverge; $p=\\frac{3}{2}$ y $p=4$ convergen. Integrales: no finita, $2$, $\\frac{1}{3}$.",
+        "error": "Los valores de las integrales NO son necesariamente las sumas de las series.",
+        "similar": "¿Converge $\\sum_{n=1}^\\infty n^{-5}$? Hallá la integral asociada.",
+        "simans": "Sí, integral $\\frac{1}{4}$.",
+        "voice": "La serie armónica diverge. Las series con p igual a tres medios y cuatro convergen. Las integrales correspondientes valen dos y un tercio."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Tabla de convergencia y valores",
+        "q": "Estudiá a) $\\int_1^\\infty \\frac{dx}{x^3}$; b) $\\int_1^\\infty \\frac{dx}{x}$; c) $\\int_2^\\infty \\frac{dx}{x^{\\frac{5}{2}}}$. Indicá p, convergencia y valor.",
+        "h": "Calculá con un límite de integrales definidas.",
+        "idea": "Convertí la integral impropia en un límite. No supongás convergencia antes de calcularlo.",
+        "steps": [
+          "Para estudiar una integral impropia hasta infinito, reemplazá el extremo infinito por $b$, integrá en el intervalo finito y tomá $b\\to\\infty$. Con $p>1$ la integral de $x^{-p}$ sobre una semirrecta positiva converge.",
+          "Inciso a). $p=3$. La primitiva de $x^{-3}$ es $-\\frac1{2x^2}$.",
+          "Evaluá los extremos: $\\lim_{b\\to\\infty}\\left(-\\frac1{2b^2}+\\frac12\\right)=\\frac12$. Es convergente.",
+          "Inciso b). $p=1$. La primitiva de $\\frac1x$ es $\\ln x$ en el intervalo positivo. Entonces $\\lim_{b\\to\\infty}(\\ln b-\\ln1)=+\\infty$. Diverge; no posee valor finito.",
+          "Inciso c). $p=\\frac52$. Por la regla de potencias, $\\int x^{-\\frac52}dx=-\\frac23x^{-\\frac32}+C$.",
+          "Evaluá entre 2 y $b$: $\\lim_{b\\to\\infty}\\left(-\\frac2{3b^{\\frac32}}+\\frac2{3\\cdot2^{\\frac32}}\\right)=\\frac2{3\\cdot2\\sqrt2}=\\frac{\\sqrt2}{6}$. Es convergente."
+        ],
+        "ans": "a) converge, $\\frac{1}{2}$; b) diverge; c) converge, $\\frac{\\sqrt2}{6}$.",
+        "error": "En c), el límite inferior es dos, no uno.",
+        "similar": "$\\int_3^\\infty\\frac{dx}{x^2}$",
+        "simans": "$\\frac{1}{3}$",
+        "voice": "La primera converge a un medio. La segunda diverge. La tercera converge a raíz de dos sobre seis, porque el límite inferior es dos."
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Integrales y series",
+        "q": "Relacioná 1) Integral impropia, 2) Serie convergente, 3) Serie divergente, 4) $p$-serie; A) $\\sum_{n=1}^\\infty \\frac{1}{n^p}$, B) suma infinita con valor finito, C) integral con límite infinito o discontinuidad en el intervalo, D) suma infinita que no se aproxima a un valor finito.",
+        "h": "La convergencia depende del límite de las sumas parciales; una integral impropia se define mediante límites.",
+        "idea": "Una p-serie converge para p mayor que uno y diverge para p menor o igual a uno.",
+        "steps": [
+          "1) Integral impropia: requiere un límite por un extremo infinito o singularidad del integrando. Corresponde a C.",
+          "2) Serie convergente: la sucesión de sumas parciales se acerca a un número real finito. Corresponde a B.",
+          "3) Serie divergente: no existe límite finito de las sumas parciales. Corresponde a D.",
+          "4) p-serie: tiene términos de la forma $\\frac1{n^p}$ y se expresa $\\sum_{n=1}^\\infty\\frac1{n^p}$. Corresponde a A."
+        ],
+        "ans": "1–C, 2–B, 3–D, 4–A.",
+        "error": "Que una integral sea impropia no implica divergencia.",
+        "similar": "Clasificá $\\sum_{n=1}^\\infty \\frac{1}{n^6}$.",
+        "simans": "Es una p-serie convergente, $p=6>1$.",
+        "voice": "Integral impropia es C, serie convergente B, serie divergente D y p serie A."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Una función, infinitos términos",
+    "concept": "Series de potencias y Taylor",
+    "bridge": "Aproximación de funciones y modelos",
+    "orientation": "Calculá los coeficientes con las derivadas y verificá el intervalo de convergencia.",
+    "items": [
+      {
+        "section": "Calentando motores",
+        "name": "Primeros cuatro términos de Maclaurin",
+        "q": "Escribí los cuatro primeros términos no nulos de $e^x$, $\\sin x$, $\\cos x$ y completá la expansión de seno.",
+        "h": "Usá los valores de las derivadas en cero divididos por factorial.",
+        "idea": "Calculá los coeficientes con las derivadas y verificá el intervalo de convergencia.",
+        "steps": [
+          "Una serie de Maclaurin utiliza los coeficientes $\\frac{f^{(k)}(0)}{k!}$. Buscamos los primeros cuatro términos que no sean cero, no necesariamente hasta grado 3.",
+          "Para $e^x$, todas las derivadas en cero valen 1. Por eso $e^x=1+x+\\frac{x^2}{2!}+\\frac{x^3}{3!}+\\cdots$.",
+          "Para $\\sin x$, las derivadas en cero siguen $0,1,0,-1,\\ldots$. Solo quedan potencias impares, con signos alternados: $\\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\frac{x^7}{7!}+\\cdots$.",
+          "Para $\\cos x$, los valores siguen $1,0,-1,0,\\ldots$. Solo quedan potencias pares: $\\cos x=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}-\\frac{x^6}{6!}+\\cdots$.",
+          "Para expresar el seno con una sumatoria, las potencias impares se escriben $2n+1$, los signos $(-1)^n$ y el denominador $(2n+1)!$.",
+          "Así $\\sin x=\\sum_{n=0}^{\\infty}(-1)^n\\frac{x^{2n+1}}{(2n+1)!}$. Probá con $n=0,1,2,3$ para recuperar los cuatro términos."
+        ],
+        "ans": "$e^x=1+x+\\frac{x^2}{2!}+\\frac{x^3}{3!}+\\cdots$; $\\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\frac{x^7}{7!}+\\cdots$; $\\cos x=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}-\\frac{x^6}{6!}+\\cdots$; $\\sin x=\\sum_{n=0}^\\infty(-1)^n\\frac{x^{2n+1}}{(2n+1)!}$.",
+        "error": "Si se cuentan términos incluyendo ceros, seno y coseno tienen coeficientes nulos alternados. Aquí se muestran los cuatro no nulos.",
+        "similar": "Primeros tres términos no nulos de $e^{-x}$.",
+        "simans": "$1-x+\\frac{x^2}{2}$",
+        "voice": "La exponencial tiene todas las potencias. El seno solo potencias impares y el coseno potencias pares, alternando signos."
+      },
+      {
+        "section": "Conexión matemática",
+        "name": "Serie de logaritmo e intervalo",
+        "q": "$f(x)=\\ln(1+x)$. Derivá tres veces, evaluá en cero, escribí los cuatro primeros términos y el intervalo de convergencia.",
+        "h": "La primera derivada es uno sobre uno más x; estudiá ambos extremos de la serie.",
+        "idea": "Calculá los coeficientes con las derivadas y verificá el intervalo de convergencia.",
+        "steps": [
+          "Queremos la expansión de Maclaurin de $f(x)=\\ln(1+x)$, centrada en cero. Los coeficientes son $a_k=\\frac{f^{(k)}(0)}{k!}$.",
+          "Derivá sucesivamente con la regla de la cadena: $f'(x)=\\frac1{1+x}$, $f''(x)=-\\frac1{(1+x)^2}$ y $f^{(3)}(x)=\\frac2{(1+x)^3}$.",
+          "Evaluá en 0: $f(0)=0$, $f'(0)=1$, $f''(0)=-1$, $f^{(3)}(0)=2$. Así, usando esos cuatro valores, $P_3(x)=0+x-\\frac{x^2}{2}+\\frac{x^3}{3}$.",
+          "Si se piden cuatro términos no nulos, necesitamos también la cuarta derivada: $f^{(4)}(x)=-\\frac6{(1+x)^4}$. Su coeficiente es $-\\frac6{4!}=-\\frac14$.",
+          "Por el patrón de coeficientes, $\\ln(1+x)=\\sum_{n=1}^\\infty(-1)^{n+1}\\frac{x^n}{n}$ para $|x|<1$; los cuatro primeros términos no nulos son $x-\\frac{x^2}{2}+\\frac{x^3}{3}-\\frac{x^4}{4}$.",
+          "Para el radio, el cociente de valores absolutos de términos consecutivos es $|x|\\frac n{n+1}\\to|x|$. El criterio del cociente da convergencia absoluta cuando $|x|<1$ y divergencia si $|x|>1$.",
+          "Revisá extremos por separado. En $x=1$ queda la serie armónica alternada, que converge. En $x=-1$ queda $-\\sum_{n=1}^\\infty\\frac1n$, que diverge.",
+          "Entonces $R=1$ e intervalo $(-1,1]$."
+        ],
+        "ans": "$\\ln(1+x)=x-\\frac{x^2}{2}+\\frac{x^3}{3}-\\frac{x^4}{4}+\\cdots$; $R=1$, intervalo $(-1,1]$.",
+        "error": "No incluyás x=-1 ni olvidés examinar los extremos. Si se piden cuatro términos incluyendo el constante, este es cero.",
+        "similar": "Radio de $\\sum_{n=0}^\\infty(\\frac{x}{3})^n$.",
+        "simans": "$R=3$, intervalo $(-3,3)$",
+        "voice": "Las derivadas evaluadas en cero son cero, uno, menos uno y dos. El polinomio de orden tres es x menos x cuadrado sobre dos más x al cubo sobre tres. La serie converge entre menos uno abierto y uno cerrado."
+      },
+      {
+        "section": "El desafío de la cueva",
+        "name": "Tabla: series e intervalos",
+        "q": "Completá la serie de Maclaurin y el intervalo de $e^x$, $\\sin x$, $\\cos x$, $\\ln(1+x)$.",
+        "h": "Para las tres primeras, el factorial crece más rápido que las potencias; el logaritmo necesita analizar los extremos.",
+        "idea": "Calculá los coeficientes con las derivadas y verificá el intervalo de convergencia.",
+        "steps": [
+          "Las series de Maclaurin representan funciones mediante sus derivadas en cero. Para saber dónde son válidas, necesitamos determinar su intervalo de convergencia.",
+          "Inciso a). Para $e^x$, todas las derivadas en cero valen 1: $e^x=\\sum_{n=0}^\\infty\\frac{x^n}{n!}$. El cociente absoluto entre términos consecutivos es $\\frac{|x|}{n+1}\\to0$ para cualquier $x$ real.",
+          "Inciso b). El seno conserva solamente potencias impares alternadas: $\\sin x=\\sum_{n=0}^\\infty(-1)^n\\frac{x^{2n+1}}{(2n+1)!}$. El cociente absoluto es $\\frac{|x|^2}{(2n+2)(2n+3)}\\to0$ para todo $x$.",
+          "Inciso c). El coseno conserva potencias pares alternadas: $\\cos x=\\sum_{n=0}^\\infty(-1)^n\\frac{x^{2n}}{(2n)!}$. El cociente absoluto es $\\frac{|x|^2}{(2n+1)(2n+2)}\\to0$.",
+          "Las tres series anteriores convergen en toda la recta real; tienen radio infinito.",
+          "Inciso d). $\\ln(1+x)=\\sum_{n=1}^\\infty(-1)^{n+1}\\frac{x^n}{n}$. El cociente absoluto tiende a $|x|$, por lo que el radio es 1.",
+          "Verificá los extremos: $x=1$ produce una serie armónica alternada convergente; $x=-1$ produce la armónica negativa divergente. Su intervalo es $(-1,1]$."
+        ],
+        "ans": "$e^x=\\sum_{n=0}^\\infty\\frac{x^n}{n!}$; $\\sin x=\\sum_{n=0}^\\infty(-1)^n\\frac{x^{2n+1}}{(2n+1)!}$; $\\cos x=\\sum_{n=0}^\\infty(-1)^n\\frac{x^{2n}}{(2n)!}$, las tres en $\\mathbb R$; $\\ln(1+x)=\\sum_{n=1}^\\infty(-1)^{n+1}\\frac{x^n}{n}$ en $(-1,1]$.",
+        "error": "No confundás radio de convergencia con intervalo incluyendo los extremos.",
+        "similar": "$\\sum_{n=0}^\\infty\\frac{(2x)^n}{n!}$: función e intervalo.",
+        "simans": "$e^{2x}$; $\\mathbb R$",
+        "voice": "Las series de exponencial, seno y coseno convergen para todo número real. La del logaritmo converge desde menos uno abierto hasta uno cerrado."
+      },
+      {
+        "section": "Relaciona y descubre",
+        "name": "Series de potencias, Taylor y Maclaurin",
+        "q": "Relacioná 1) Serie de potencias, 2) Serie de Taylor, 3) Serie de Maclaurin, 4) Radio de convergencia; A) Taylor con centro $c=0$, B) $\\sum_{n=0}^\\infty a_n(x-c)^n$, C) radio $R$ que determina el intervalo interior $(c-R,c+R)$, D) representación mediante derivadas en c.",
+        "h": "Una serie de Maclaurin es una Taylor centrada en cero.",
+        "idea": "Las series de potencias tienen un centro y un radio de convergencia; los extremos se estudian por separado.",
+        "steps": [
+          "1) Serie de potencias: tiene la estructura $\\sum_{n=0}^\\infty a_n(x-c)^n$, donde $c$ es el centro. Corresponde a B.",
+          "2) Serie de Taylor: es una serie de potencias cuyos coeficientes se obtienen de las derivadas de la función en el centro, $a_n=\\frac{f^{(n)}(c)}{n!}$. Es D.",
+          "3) Serie de Maclaurin: es el caso particular de Taylor en que $c=0$. Es A.",
+          "4) Radio de convergencia: determina la distancia desde el centro para convergencia absoluta en el interior $(c-R,c+R)$. Es C. Los extremos se analizan aparte; el radio también puede ser cero o infinito."
+        ],
+        "ans": "1–B, 2–D, 3–A, 4–C.",
+        "error": "El radio puede ser cero o infinito; si es finito positivo hay que revisar los extremos del intervalo.",
+        "similar": "¿Cuál es el centro de $\\sum_{n=0}^\\infty a_n(x-2)^n$?",
+        "simans": "$c=2$.",
+        "voice": "Serie de potencias es B, serie de Taylor D, serie de Maclaurin A y radio de convergencia C."
+      }
+    ]
+  }
+]

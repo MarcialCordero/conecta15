@@ -1,0 +1,14 @@
+CONECTA 15 · V5 · Observaciones durante la digitalización
+Se transcribieron las cuatro secciones solicitadas (cuando aparecen en la lámina), conservando las páginas originales.
+Misión 00: el folleto solo contiene Calentando motores de las tres secciones; los demás retos se reservan.
+Misión 02: el PDF contiene dos versiones (páginas 6 y 7). En la página 6 el camino del primer límite enlaza la expresión correcta con un valor incompatible; el límite es 1/2. En la página 7 no se distingue una conexión final clara al tesoro; Euler clasifica las casillas sin inventar flechas.
+Misión 03: para f(x)=ln x, a=1, la tangente correcta es y=x-1; la opción y=x impresa no es válida.
+Misión 06: se usa la convención diagonal del cuadernillo: P' tiene un cero final de relleno y se interpreta con una base de salida de grado menor. Si se exige mantener la misma base, la matriz de derivación debe desplazarse.
+Misión 07: las condiciones impresas de la conexión matemática fuerzan a=0; el polinomio resultante es cuadrático, no cúbico de grado exacto.
+Misión 10: el cálculo de I3 aparece en El desafío de la cueva y también en el reto creativo. Se resuelve en el desafío por solicitud; no se ofrece tutoría del reto creativo completo.
+Misión 12: la conexión matemática y una parte del reto creativo plantean la misma integral. Se responde la conexión.
+Misión 13: la identidad telescópica figura también en un reto entre compañeros. Se explica únicamente la conexión matemática solicitada, no la generalización.
+Misión 15: se diferencia entre cuatro términos no nulos y cuatro términos incluyendo el término constante cero.
+
+Misión 07, Relaciona y descubre: la condición p'(1)=4 corresponde a 2a+b=4; la opción impresa A dice a+b=4. La tutoría muestra la ecuación correcta y señala que ninguna opción es válida.
+Misión 15, Relaciona y descubre: el radio determina el intervalo interior; los extremos se revisan aparte (también puede haber radio 0 o infinito).
